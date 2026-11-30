@@ -7,7 +7,7 @@ Base URL: `http://127.0.0.1:5080` locally (`dotnet run`), or through Compose on 
 
 **Provenance** values: `Observed` (vendor), `Estimated` (model or assumption), `Simulated` (paper engine), `Synthetic` (fixture, not market data).
 
-## Implemented (Phases 1–2)
+## Implemented (Phases 1–3)
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -25,6 +25,9 @@ Base URL: `http://127.0.0.1:5080` locally (`dotnet run`), or through Compose on 
 | GET | `/api/v8/market/snapshots/{id}` | **(Phase 2)** One snapshot in the replay-file format (`schemaVersion`, `capturedAt`, `provenance`, `index`, `options`). Content hash verified on read; tampering returns `500`. |
 | POST | `/api/v8/recorder/run?step=chain\|bars[&date=yyyy-MM-dd]` | **(Phase 2)** Run one recorder step now (bars for a past date backfills that day). `503` unless TradierReadOnly + Postgres; `502` on vendor failure. |
 | GET | `/api/v8/calendar/crosscheck?year&month` | **(Phase 2)** Local calendar vs Tradier `markets/calendar`: `{consistent, discrepancies[{date, local, broker}]}`. TradierReadOnly only. |
+| GET | `/api/v8/signals/current` | **(Phase 3)** Signal evaluation at the current (or replay) clock: `regime` + rationale, `noTrade[]` (G), `features{}`, actionable `candidates[]` and `vetoed[]`, each `{strategy, direction, decisionAt, rationale[], score{status, score, probability, modelVersion, contributions}}`. Each new candidate is audited once (`SIGNAL_CANDIDATE`). `503` without a bar source. |
+| GET | `/api/v8/signals/history?date=yyyy-MM-dd&candidatesOnly=true` | **(Phase 3)** Walk-forward replay of one session at every minute close using only bars confirmed by then; the research dataset |
+| GET | `/api/v8/signals/models` | **(Phase 3)** Per strategy: `CALIBRATED` (model version, label definition, training/test summary) or `UNCALIBRATED`; current rule parameters |
 | GET | `/api/v8/audit?after={seq}&limit={1..1000}` | Audit records `{sequence, at, kind, subject, payloadJson, previousHash, hash}` |
 | GET | `/api/v8/audit/verify` | `200 {intact:true}`, or `409 {intact:false, error}` if the on-disk chain was edited, truncated or reordered |
 
@@ -61,8 +64,6 @@ Errors: `400` invalid `right`; `502` market data unavailable (an audit record `S
 
 | Phase | Method | Path | Notes |
 |---|---|---|---|
-| 3 | GET | `/api/v8/signals/current` | Per strategy A–G: state, 0–100 calibrated score, feature contributions, regime |
-| 3 | GET | `/api/v8/signals/history?from&to&strategy` | Every evaluated signal, accepted or not |
 | 4/8 | POST | `/api/v8/research/backtests` | Starts a run (dataset hash, params, cost model); returns a run ID |
 | 4/8 | GET | `/api/v8/research/backtests/{id}` | IS and OOS reported **separately**; walk-forward folds; bootstrap CIs |
 | 6 | GET | `/api/v8/risk/state` | Daily budget used, remaining capacity, consecutive losses, cooldowns, kill switches |

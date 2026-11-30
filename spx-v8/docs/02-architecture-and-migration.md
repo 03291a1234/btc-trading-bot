@@ -54,6 +54,12 @@ Options, none of which v8 will choose for you:
 | (c) Gate on **planned (stop) loss only**, allowing worst case > $100 | Many SPXW contracts become eligible | **Reverses a decision you confirmed in v7**; gap risk on 0DTE is real |
 | (d) Keep SPXW and the caps, and **lower target delta** (~0.05–0.10) | Eligible contracts exist | Completely different payoff profile (lottery-like); 0.40 Δ was your spec |
 
+**Decision 2026-11-30: (b) SPXW debit verticals.** Worst case = net debit + 4 leg fees, gated at the existing $100 ceiling (no cap change).
+Evidence from the 2026-11-02 09:36 ET live chain: a 5-wide vertical with a 0.40Δ long leg cost $1.70–2.10 natural debit (**$174–214 worst case**),
+and 10-wide $3.10–3.80. A vertical is worth roughly width × P(finish in the money) at any time of day, so under $100 a 5-wide SPXW vertical needs a
+long leg near **0.20–0.25Δ**. Phase 5 implements vertical selection with the long-leg delta as a parameter; the 0.40Δ target cannot hold with
+$100 spreads, and Phase 5 will ask you to confirm the delta band.
+
 **Update 2026-11-02:** you chose **SPX** (not XSP), so option (a) is out. The live chain confirmed the conflict:
 0.40 Δ SPXW cost $12.10 (call) and $13.00 (put) at 09:36 ET, i.e. ~$1,200–1,300 worst case. Choosing among (b), (c) and (d), or raising the caps, is still open.
 

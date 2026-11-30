@@ -7,9 +7,13 @@ Research-driven SPX/SPXW 0DTE options **paper-trading and research** platform, t
 > guard blocks any Tradier request that isn't a `GET /v1/markets/*`. Nothing here promises profitability. Every number is labeled
 > Observed, Estimated, Simulated or Synthetic.
 
-**Status: Phase 2 of 10 complete.** Phase 1 delivered the core: assessment, risk, selection and quote rules, calendar, audit chain, API, web shell and Compose.
-Phase 2 adds live SPX data recording into TimescaleDB, replay of recorded days with no look-ahead, local Greeks, and a calendar cross-check.
-There is no signal engine or backtester yet. **Start with [How to use it](docs/06-usage.md).**
+**Status: Phase 3 of 10 complete.**
+- Phase 1: the core (risk, selection and quote rules, calendar, audit chain, API, web shell, Compose).
+- Phase 2: live SPX data recording into TimescaleDB, replay of recorded days, local Greeks.
+- Phase 3: indicators, 5-minute regimes, strategies A–F plus the no-trade layer G, and a calibrated-score pipeline.
+
+No strategy has a fitted score yet (not enough recorded data), so nothing is eligible for paper trading. There is no backtester yet.
+**Start with [How to use it](docs/06-usage.md).**
 
 | Doc | Contents |
 |---|---|
@@ -20,6 +24,7 @@ There is no signal engine or backtester yet. **Start with [How to use it](docs/0
 | [05 Phase 1 report](docs/05-phase1-report.md) | Validation results, limitations, run instructions |
 | [06 How to use it](docs/06-usage.md) | Step-by-step: synthetic demo, live recording, replay, research, backup |
 | [07 Phase 2 report](docs/07-phase2-report.md) | Live Tradier findings (2026-11-02), validation results, limitations |
+| [08 Phase 3 report](docs/08-phase3-report.md) | Indicators, regimes, strategies, scoring; validation and limitations |
 
 ## Quick start
 
@@ -36,6 +41,5 @@ Target |Δ| 0.40 ± 0.15 · max spread $0.50/share · planned loss ≤ $100 and 
 aggregate premium ≤ $100 · daily loss ≤ $200 · 1 open position · 3 trades/day · ×100 multiplier · quotes ≤ 15 s old ·
 entries 09:35 ET until 30 min before close · SPXW (PM-settled) same-day expiry only.
 
-**Instrument: SPX/SPXW (decided 2026-11-02).** On the live chain that morning, a 0.40-delta 0DTE SPXW cost $12–13 per share,
-about $1,200–1,300 worst case per contract, so under the $100 caps nothing qualifies. How to reconcile SPX with the caps is still open
-(see the Phase 2 report). Until then the system rejects rather than loosening limits.
+**Instrument: SPXW debit verticals (decided 2026-11-30), worst case ≤ $100.** Single 0.40Δ options cost about $1,200–1,300 (live, 2026-11-02).
+A 5-wide vertical at 0.40Δ still costs about $174–214, so $100 spreads need a ~0.20–0.25Δ long leg. Phase 5 builds this and will ask you to confirm the delta band.

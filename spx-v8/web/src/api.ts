@@ -15,6 +15,20 @@ export interface Selection {
   estimatedGreeksCount?: number;
 }
 
+export interface Candidate {
+  strategy: string; direction: 'Call' | 'Put'; decisionAt: string; rationale: string[];
+  score: { status: 'Calibrated' | 'Uncalibrated' | 'Unavailable'; score: number | null; probability: number | null; note: string | null };
+}
+export interface Signals {
+  evaluatedAt: string; regime: string; regimeRationale: string[]; noTrade: string[]; actionable: boolean;
+  candidates: Candidate[]; vetoed: Candidate[];
+}
+
+/** Score text never invents a number: uncalibrated strategies show why there is no score. */
+export function scoreLabel(c: Candidate): string {
+  return c.score.status === 'Calibrated' && c.score.score !== null ? `${c.score.score}/100` : `no score (${c.score.status.toUpperCase()})`;
+}
+
 export interface StreamHealth { status: 'HEALTHY' | 'UNHEALTHY' | 'NO_DATA_YET'; lastSuccess: string | null; consecutiveFailures: number; lastError: string | null }
 export interface MarketHealth { dataSource: string; evaluatedAt: string; streams: Record<string, StreamHealth>; recorder: { enabled: boolean } }
 
@@ -32,6 +46,11 @@ export class ApiClient {
   }
 
   system = () => this.request<SystemInfo>('/api/v8/system');
+  /** Returns null when the server has no bar source (HTTP 503), which is normal in synthetic replay. */
+  signals = async (): Promise<Signals | null> => {
+    try { return await this.request<Signals>('/api/v8/signals/current'); }
+    catch (e) { if (String(e).includes('HTTP 503')) return null; throw e; }
+  };
   health = () => this.request<MarketHealth>('/api/v8/market/health');
   select = (right: 'CALL' | 'PUT') => this.request<Selection>('/api/v8/options/select', { method: 'POST', body: JSON.stringify({ right }) });
 }

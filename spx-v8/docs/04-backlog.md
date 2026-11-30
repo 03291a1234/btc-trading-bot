@@ -24,7 +24,9 @@ Carried forward: P2-08 (XSP, dropped: you chose SPX), P2-10 (OpenTelemetry), liv
 | P2-09 | P2 | Calendar 2027 file, plus a startup cross-check against Tradier `markets/calendar` when live |
 | P2-10 | P2 | OpenTelemetry traces and metrics, structured JSON logging |
 
-## Phase 3: indicators and signal engine
+## Phase 3: indicators and signal engine ✅ (2026-11-30; see `08-phase3-report.md`)
+Done: P3-01, P3-02, P3-03, P3-04, P3-05 (machinery; no model fitted, because there isn't enough recorded data). P3-06 resolved by design: Python takes features from the C# engine through the API instead of reimplementing them.
+
 | ID | P | Item |
 |---|---|---|
 | P3-01 | P0 | Indicator library on confirmed bars only (VWAP + slope, EMA 9/21/50, ADX/DI, ATR, realized vol, RSI, momentum acceleration, opening range); golden tests against hand-computed values |
@@ -43,7 +45,7 @@ Carried forward: P2-08 (XSP, dropped: you chose SPX), P2-10 (OpenTelemetry), liv
 | P4-04 | P1 | Dataset manifests (hashes, date ranges, provenance) attached to every run |
 
 ## Phase 5: options contract selection
-**Blocked on decision D-1 (SPX chosen; how to reconcile with the $100 caps is open).**
+**D-1 decided: SPXW debit verticals, worst case (net debit + fees) ≤ $100.** Needs your confirmation of the long-leg delta band (≈0.20–0.25Δ for 5-wide; see the migration plan).
 | ID | P | Item |
 |---|---|---|
 | P5-01 | P1 | Calibrated multi-factor ranking (delta proximity, spread/mid, size, IV, gamma/theta, expected slippage), validated against realized execution quality |

@@ -12,6 +12,8 @@ using SpxQuant.Infrastructure.Calendar;
 using SpxQuant.Infrastructure.Hosting;
 using SpxQuant.Infrastructure.Persistence;
 using SpxQuant.Infrastructure.Replay;
+using SpxQuant.Infrastructure.Signals;
+using SpxQuant.Domain.Signals;
 using SpxQuant.Infrastructure.Time;
 using SpxQuant.Infrastructure.Tradier;
 
@@ -31,6 +33,8 @@ public sealed class PlatformOptions
     public DateTimeOffset? ReplayStart { get; set; }
     /// <summary>RecordedReplay only: advance the replay clock with wall time.</summary>
     public bool ReplayAdvance { get; set; }
+    /// <summary>Directory of fitted score models (*.json). Missing directory means every strategy is UNCALIBRATED.</summary>
+    public string ModelsPath { get; set; } = "config/models";
 }
 
 public static class DependencyInjection
@@ -120,6 +124,17 @@ public static class DependencyInjection
             if (recorder.Enabled) services.AddHostedService<RecorderHostedService>();
         }
         services.AddSingleton<ContractSelectionService>();
+        services.AddSingleton(config.GetSection("Signals:Parameters").Get<SignalParameters>() ?? new SignalParameters());
+        var signalOptions = config.GetSection("Signals").Get<SignalOptions>() ?? new SignalOptions();
+        if (signalOptions.WindowBars is < SignalEngine.Min1mBars or > 5000 || signalOptions.LookbackDays is < 1 or > 30)
+            throw new InvalidOperationException("Signals: WindowBars 60..5000, LookbackDays 1..30");
+        services.AddSingleton(signalOptions);
+        services.AddSingleton(ScoreModelLoader.Load(Resolve(platform.ModelsPath)));
+        // Signals need a bar source: Tradier (live), RecordedReplay (store), or none (file replay has no bars).
+        services.AddSingleton(sp => sp.GetService<IBarSource>() is { } src
+            ? new SignalService(src, sp.GetRequiredService<ITradingCalendarProvider>(), sp.GetRequiredService<IClock>(), sp.GetRequiredService<IAuditLog>(),
+                sp.GetRequiredService<SignalParameters>(), sp.GetRequiredService<ScoreModelSet>(), sp.GetRequiredService<SignalOptions>())
+            : null!);
         return services;
     }
 }

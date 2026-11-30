@@ -4,6 +4,7 @@ using SpxQuant.Domain.Common;
 using SpxQuant.Domain.Market;
 using SpxQuant.Domain.Options;
 using SpxQuant.Domain.Risk;
+using SpxQuant.Domain.Signals;
 using SpxQuant.Infrastructure;
 using SpxQuant.Infrastructure.Hosting;
 
@@ -11,7 +12,7 @@ namespace SpxQuant.Api;
 
 public static class Endpoints
 {
-    public const string Version = "8.0.0-phase2";
+    public const string Version = "8.0.0-phase3";
 
     public static void MapPlatformEndpoints(this WebApplication app)
     {
@@ -186,6 +187,40 @@ public static class Endpoints
             }
         });
 
+        api.MapGet("/signals/current", async (IServiceProvider sp, CancellationToken ct) =>
+        {
+            if (sp.GetService<SignalService>() is not { } signals)
+                return Results.Json(new { error = "Signals need 1-minute bars: use DataSource TradierReadOnly or RecordedReplay" }, statusCode: 503);
+            try { return Results.Ok(SignalDto.From(await signals.CurrentAsync(ct))); }
+            catch (MarketDataUnavailableException) { return Results.Problem("Bar data unavailable", statusCode: 502); }
+        });
+
+        api.MapGet("/signals/history", async (string date, bool? candidatesOnly, IServiceProvider sp, CancellationToken ct) =>
+        {
+            if (sp.GetService<SignalService>() is not { } signals)
+                return Results.Json(new { error = "Signals need 1-minute bars: use DataSource TradierReadOnly or RecordedReplay" }, statusCode: 503);
+            if (!DateOnly.TryParseExact(date, "yyyy-MM-dd", out var d)) return Results.BadRequest(new { error = "date must be yyyy-MM-dd" });
+            try
+            {
+                var rows = await signals.HistoryAsync(d, candidatesOnly ?? true, ct);
+                return Results.Ok(new { date = d, provenance = Provenance.Simulated, note = "Walk-forward replay: each row uses only bars confirmed at its time. Research output, not trades.", count = rows.Count, rows });
+            }
+            catch (MarketDataUnavailableException) { return Results.Problem("Bar data unavailable", statusCode: 502); }
+        });
+
+        api.MapGet("/signals/models", (ScoreModelSet models, SignalParameters parameters) => Results.Ok(new
+        {
+            loaded = models.Sources,
+            strategies = Enum.GetValues<StrategyId>().Select(s => new
+            {
+                strategy = s,
+                status = models.Models.TryGetValue(s, out var m) ? "CALIBRATED" : "UNCALIBRATED",
+                version = m?.Version, label = m?.Label, training = m?.Training,
+            }),
+            parameters,
+            note = "Parameters are untested starting hypotheses. Uncalibrated strategies have no score and are not eligible for paper trading.",
+        }));
+
         api.MapGet("/audit", async (long? after, int? limit, IAuditLog audit, CancellationToken ct) =>
             Results.Ok(await audit.ReadAsync(after ?? 0, limit ?? 100, ct)));
         api.MapGet("/audit/verify", async (IAuditLog audit, CancellationToken ct) =>
@@ -196,6 +231,18 @@ public static class Endpoints
 }
 
 public sealed record SelectRequest(string Right);
+
+public static class SignalDto
+{
+    public static object From(SignalEvaluation e) => new
+    {
+        e.EvaluatedAt, e.LastBarEnd, e.Regime, e.RegimeRationale, e.NoTrade,
+        actionable = e.Candidates.Count > 0,
+        e.Candidates, e.Vetoed, e.Features,
+        provenance = Provenance.Simulated,
+        note = "Signals are research output computed from confirmed bars only. They create no orders or positions.",
+    };
+}
 
 public static class SelectionDto
 {

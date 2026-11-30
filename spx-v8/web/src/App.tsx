@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ApiClient, nonZeroRejections, overallHealth, provenanceLabel, type MarketHealth, type Selection, type SystemInfo } from './api';
+import { ApiClient, nonZeroRejections, overallHealth, provenanceLabel, scoreLabel, type MarketHealth, type Selection, type Signals, type SystemInfo } from './api';
 
 const css = {
   page: { fontFamily: 'Inter, system-ui, sans-serif', background: '#0b0f17', color: '#d7dde8', minHeight: '100vh', padding: 24 },
@@ -15,11 +15,12 @@ export function App() {
   const [system, setSystem] = useState<SystemInfo | null>(null);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [health, setHealth] = useState<MarketHealth | null>(null);
+  const [signals, setSignals] = useState<Signals | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
 
   const connect = async () => {
     const c = new ApiClient(key);
-    try { setSystem(await c.system()); setHealth(await c.health()); setClient(c); setError(null); } catch (e) { setError(String(e)); }
+    try { setSystem(await c.system()); setHealth(await c.health()); setSignals(await c.signals()); setClient(c); setError(null); } catch (e) { setError(String(e)); }
   };
   const evaluate = async (right: 'CALL' | 'PUT') => {
     if (!client) return;
@@ -29,7 +30,7 @@ export function App() {
   return (
     <div style={css.page}>
       <div style={css.banner}>PAPER / RESEARCH ONLY — no live brokerage orders exist in this system. Not financial advice.</div>
-      <h1 style={{ marginTop: 0 }}>SPX Quant Scalper Pro v8 <small style={{ fontSize: 14 }}>Phase 2</small></h1>
+      <h1 style={{ marginTop: 0 }}>SPX Quant Scalper Pro v8 <small style={{ fontSize: 14 }}>Phase 3</small></h1>
       {!client && (
         <div style={css.card}>
           <label>Local API key (kept in page memory only):{' '}
@@ -47,6 +48,7 @@ export function App() {
           <div style={{ marginTop: 12 }}>
             <button style={css.button} onClick={() => evaluate('CALL')}>Evaluate 0DTE CALL</button>
             <button style={css.button} onClick={() => evaluate('PUT')}>Evaluate 0DTE PUT</button>
+            <button style={css.button} onClick={async () => { try { setSignals(await client!.signals()); } catch (e) { setError(String(e)); } }}>Refresh signals</button>
           </div>
         </div>
       )}
@@ -59,6 +61,21 @@ export function App() {
                 <td style={{ paddingRight: 16 }}>{s.lastSuccess ?? '—'}</td><td>{s.lastError ?? ''}</td></tr>
             ))}
           </tbody></table>
+        </div>
+      )}
+      {signals === null && <div style={css.card}>Signals unavailable: this data source has no 1-minute bars (use TradierReadOnly or RecordedReplay).</div>}
+      {signals && (
+        <div style={css.card}>
+          <h3 style={{ marginTop: 0 }}>Signals — regime {signals.regime} {signals.actionable ? '' : '· no actionable candidate'}</h3>
+          <div style={css.tag}>SIMULATED research output · evaluated {signals.evaluatedAt}</div>
+          <p style={{ margin: '6px 0' }}>{signals.regimeRationale.join('; ')}</p>
+          {signals.noTrade.length > 0 && <p>No-trade (G): {signals.noTrade.join(', ')}</p>}
+          {[...signals.candidates.map((c) => ({ c, vetoed: false })), ...signals.vetoed.map((c) => ({ c, vetoed: true }))].map(({ c, vetoed }) => (
+            <div key={c.strategy + c.direction} style={{ marginTop: 8 }}>
+              <b>{c.strategy} {c.direction.toUpperCase()}</b> · {scoreLabel(c)}{vetoed ? ' · VETOED' : ''}
+              <ul style={{ margin: '4px 0' }}>{c.rationale.map((r) => <li key={r}>{r}</li>)}</ul>
+            </div>
+          ))}
         </div>
       )}
       {selection && (

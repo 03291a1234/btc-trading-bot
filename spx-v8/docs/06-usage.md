@@ -1,8 +1,8 @@
 # How to use SPX Quant Scalper Pro v8 (Phase 2)
 
-v8 is **paper and research only**: it reads market data and never places orders. Phase 2 adds recording of live SPX data
-(0DTE SPXW chain snapshots plus 1-minute bars) into TimescaleDB, replay of recorded days, and local Greeks.
-There are no signals or trades yet; those start in Phase 3.
+v8 is **paper and research only**: it reads market data and never places orders. Phase 2 records live SPX data
+(0DTE SPXW chain snapshots plus 1-minute bars) into TimescaleDB, replays recorded days, and computes local Greeks.
+Phase 3 adds signals: strategies A–F, regimes, and the no-trade layer G (section 4b). There are still no paper trades.
 
 Run v7 and v8 side by side if you like: v7 uses port 5050, v8 uses 5080 (API) and 8080 (dashboard).
 
@@ -97,6 +97,32 @@ bars = api.bars("SPX", "1m", "2026-11-02T14:30:00Z", "2026-11-02T21:00:00Z")   #
 print(bars.attrs["provenance"], len(bars), bars.tail())
 PY
 ```
+
+## 4b. Signals (Phase 3)
+
+Signals need 1-minute bars, so use `TradierReadOnly` (live) or `RecordedReplay` (a recorded day). The synthetic demo has no bars and returns 503.
+The engine needs about 320 minutes of history (5-minute EMA50 + ADX warm-up), so on the first recording day expect
+`InsufficientHistory` until early afternoon. From the second recorded day, signals work from the open.
+
+```bash
+curl -s -H "$H" $A/signals/current          # regime, no-trade reasons, candidates with rationale and score status
+curl -s -H "$H" $A/signals/models           # which strategies have a fitted score (none yet: all UNCALIBRATED)
+curl -s -H "$H" "$A/signals/history?date=2026-11-30"   # every candidate that day, with features at decision time
+```
+
+The dashboard shows a **Signals** panel. Every candidate is labeled SIMULATED, and **no strategy has a score until a model is fitted
+from your recorded data**. There are no hand-picked weights. To fit one, once you have enough recorded days (the tool refuses below
+200 training / 50 calibration / 50 test candidates):
+
+```bash
+python3 research/tools/fit_score_model.py --strategy OpeningRangeBreakout \
+  --from 2026-11-02 --to 2027-03-31 --train-to 2027-01-31 --calib-to 2027-02-28 \
+  --out config/models/opening-range-breakout.json
+docker compose up -d --build api      # the API loads and validates config/models/*.json at startup
+```
+
+A fitted score is a calibrated probability that SPX reaches +1 ATR before −1 ATR within 30 minutes: an index-move proxy,
+**not** option profit. Whether any strategy is worth paper trading is decided by walk-forward validation in Phase 8.
 
 ## 5. Greeks source (`SPXQ_GREEKS_SOURCE`)
 

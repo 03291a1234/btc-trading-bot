@@ -52,3 +52,8 @@ class ApiClient:
     def snapshot(self, snapshot_id: int) -> dict:
         """One recorded chain snapshot in the replay-file format (provenance Observed)."""
         return self._get(f"/api/v8/market/snapshots/{snapshot_id}")
+
+
+def signal_history(api: ApiClient, date: str, candidates_only: bool = True) -> dict:
+    """Walk-forward signal replay for one session (features as the C# engine saw them at decision time)."""
+    return api._get("/api/v8/signals/history", date=date, candidatesOnly=str(candidates_only).lower())

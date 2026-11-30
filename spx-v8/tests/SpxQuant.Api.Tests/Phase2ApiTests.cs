@@ -128,7 +128,34 @@ public sealed class RecordedReplayApiTests : IAsyncLifetime
         Assert.Equal("Observed", export.GetProperty("provenance").GetString());
         Assert.Equal(1, export.GetProperty("options").GetArrayLength());
 
+        // Phase 3: signals run on the recorded bars (only 30 minutes here, so the engine reports insufficient history).
+        var sig = await c.GetFromJsonAsync<JsonElement>("/api/v8/signals/current");
+        Assert.Equal("Unknown", sig.GetProperty("regime").GetString());
+        Assert.Contains("InsufficientHistory", sig.GetProperty("noTrade").EnumerateArray().Select(x => x.GetString()));
+        Assert.False(sig.GetProperty("actionable").GetBoolean());
+
         var verify = await c.GetFromJsonAsync<JsonElement>("/api/v8/audit/verify");
         Assert.True(verify.GetProperty("intact").GetBoolean());
+    }
+}
+
+public sealed class Phase3ApiTests : IClassFixture<ApiFactory>
+{
+    private readonly ApiFactory _factory;
+    public Phase3ApiTests(ApiFactory factory) => _factory = factory;
+
+    [Fact] public async Task SignalsNeedABarSource()
+    {
+        var c = _factory.Authed();
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, (await c.GetAsync("/api/v8/signals/current")).StatusCode);
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, (await c.GetAsync("/api/v8/signals/history?date=2026-11-02")).StatusCode);
+    }
+
+    [Fact] public async Task ModelsEndpointReportsEveryStrategyUncalibrated()
+    {
+        var m = await _factory.Authed().GetFromJsonAsync<JsonElement>("/api/v8/signals/models");
+        var strategies = m.GetProperty("strategies").EnumerateArray().ToArray();
+        Assert.Equal(6, strategies.Length);
+        Assert.All(strategies, s => Assert.Equal("UNCALIBRATED", s.GetProperty("status").GetString()));
     }
 }
