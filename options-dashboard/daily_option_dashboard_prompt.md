@@ -148,18 +148,26 @@ OUTPUT FORMATTING REQUIREMENTS
 ## Daily automation runbook (used by the scheduled 8:38 ET routine)
 
 The page is **rendered by code** — never hand-edit HTML. A run only gathers data into one JSON file.
+**Data source: Robinhood MCP Link (`mcp__MCP_Link__*`) — the only required connector.** Tradier is optional and no longer needed.
 
-1. **Market-day check:** `get_market_calendar` (Tradier). Not a trading day → stop, report "market closed".
-2. **Tools:** load Tradier (`mcp__Tradier__*`) and Robinhood MCP Link (`mcp__MCP_Link__*`) with ToolSearch. If both are missing, stop without writing files and say which connectors are missing.
+1. **Market-day check:** `python3 options-dashboard/market_calendar.py` — exit 1 (closed) → stop, report the reason. On an early-close day, note the 1 PM close in the report.
+2. **Tools:** load the Robinhood MCP Link tools with ToolSearch (`select:` the exact names below; their parameter names differ). If MCP Link is unavailable, stop without writing files and say so — never fill the dashboard with estimated numbers.
 3. **Universe:** Mag 7 + PLTR, AMD, AVGO, IONQ, OKLO, plus up to 10 bullish / 10 bearish movers from the prior session or pre-market that have a **named catalyst** and listed options. Fewer is fine — never pad the list.
-4. **Fetch (≤10 symbols per call):**
-   - Prior-session **high / low / close**: `mcp__Tradier__get_historical_data` (daily, start = end = prior session). Pivots are computed from these by the script — **do not use MCP Link `pivot_points`** (its rows are labeled by the session they apply to, which is easy to read one day stale).
-   - EMA 9/21/50/200, RSI 14, MACD: `get_equity_technical_indicators`, `interval: "day"`, `output: "latest"`.
-   - Quotes / % change / volume: Tradier `get_market_quotes` (+ MCP Link pre-market quotes when the session is open).
-   - ATM option on the nearest Friday for Greeks (`opt` block, `iv`), and the ATM IV of the **target expiry** (first Friday ≥ 7 DTE) as `iv_target` for names you will price.
-   - Consensus ratings/PT: `get_equity_analyst_ratings` (one call).
-   - Macro, news, catalysts, calendar: web search; ETF proxies (SPY/QQQ/IWM/DIA/RSP, sector SPDRs, SMH, GLD, USO, BNO, UUP, TLT, IEF), VIX history, BTC quote.
-5. **Write** `options-dashboard/data/YYYY-MM-DD.json` — schema in the docstrings of `trade_ideas.py` and `build_dashboard.py` (see `data/2026-11-17.json` for a complete example). Set `event: true` for earnings before the target expiry and `liquid: false` when ATM OI < 300.
+4. **Fetch from Robinhood (≤10 symbols per call):**
+   | Data | MCP Link tool | Notes |
+   |---|---|---|
+   | Live / pre-market price, % change, prior close | `get_equity_quotes` | use `last_non_reg_trade_price` when newer; % change vs `adjusted_previous_close` |
+   | Prior-session **high / low / close** (for pivots) | `get_equity_historicals` | `interval: "day"`, `start_time` = prior session date, `end_time` = today's date (only completed bars are returned). Pivots are computed by the script — **do not use the `pivot_points` indicator** (its rows are labeled by the session they apply to, easy to read one day stale) |
+   | EMA 9/21/50/200, RSI 14, MACD | `get_equity_technical_indicators` | `interval: "day"`, `output: "latest"`; start ≥ 1.5 years back for EMA 200 |
+   | Option contracts | `get_option_instruments` | target expiry = first Friday ≥ 7 DTE; exact `strike_price` like `"145.0000"`; if empty, try the neighbouring strike or the next monthly |
+   | IV, Greeks, OI, bid/ask | `get_option_quotes` | ATM contract per ticker → `opt` block, `iv`, `iv_target`; also price the spread legs |
+   | Analyst ratings / mean PT | `get_equity_analyst_ratings` | one call, up to 75 symbols |
+   | Earnings inside the target expiry | `get_earnings_calendar` (`symbols`, window to the expiry) | any hit → `event: true` |
+   | VIX, S&P 500, Nasdaq-100 levels and history | `get_index_quotes` / `get_index_historicals` | ids: VIX `3b912aa2-88f9-4682-8ae3-e39520bdf4db`, SPX `432fbbb8-b82c-454a-852d-eb85382c7066`, NDX `50c298f7-27a8-44a1-b049-ec153cf2892f` (from `get_indexes`) — real index levels, no ETF proxies needed |
+   | Bitcoin | `get_crypto_quotes` (`BTC-USD`) | |
+   | Sector / macro ETFs | `get_equity_quotes` | SPY, QQQ, IWM, DIA, RSP, XL* SPDRs, SMH, GLD, USO, BNO, UUP, TLT, IEF |
+   | News, catalysts, analyst actions, economic calendar | web search | flag anything unverified with ⚠️ |
+5. **Write** `options-dashboard/data/YYYY-MM-DD.json` — schema in the docstrings of `trade_ideas.py` and `build_dashboard.py` (see `data/2026-11-17.json` for a complete example). Set `event: true` when `get_earnings_calendar` shows a report before the target expiry, and `liquid: false` when ATM OI < 300.
 6. **Preview ideas:** `python3 options-dashboard/trade_ideas.py options-dashboard/data/YYYY-MM-DD.json`.
 7. **Price the best 3–5 ideas** from the live chain at the target expiry (mid debit/credit, max gain/loss, breakeven). Drop credit spreads that collect < ¼ of width. Write them into `deep_dive`, `top_plays`, `avoid`, `risk`, `calendar`, `rules`, `macro`, `em_notes`, `unverified`, `sources`.
 8. **Render:** `python3 options-dashboard/build_dashboard.py options-dashboard/data/YYYY-MM-DD.json` (writes `daily_option_dashboard.html`), then copy to `options-dashboard/reports/YYYY-MM-DD.html`.
