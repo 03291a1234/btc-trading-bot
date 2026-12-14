@@ -1,0 +1,990 @@
+{
+ "date": "2026-12-14",
+ "market": {
+  "vix": 24.05,
+  "bias": "NEUTRAL"
+ },
+ "tickers": [
+  {
+   "t": "NVDA",
+   "group": "core",
+   "spot": 125.235,
+   "prev_close": 127.53,
+   "chg_pct": -1.8,
+   "high": 128.92,
+   "low": 123.88,
+   "ema9": 135.89,
+   "ema21": 149.26,
+   "ema50": 172.88,
+   "ema200": 193.33,
+   "rsi": 32.6,
+   "macd": -15.17,
+   "macd_signal": -14.85,
+   "macd_hist": -0.32,
+   "iv": 0.6501,
+   "iv_target": 0.6501,
+   "event": false,
+   "liquid": true,
+   "catalyst": "Down again (−1.8%); −34% below 200 EMA after the Nov AI-capex selloff",
+   "rating": "54B/14H/2S · $226.25",
+   "opt": {
+    "strike": 125.0,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.466,
+    "gamma": 0.0295,
+    "theta": -0.261,
+    "vega": 0.0825,
+    "iv": 0.6501,
+    "mark": 5.15,
+    "oi": 5026
+   },
+   "stars": 4
+  },
+  {
+   "t": "AAPL",
+   "group": "core",
+   "spot": 333.95,
+   "prev_close": 338.65,
+   "chg_pct": -1.39,
+   "high": 342.3525,
+   "low": 338.15,
+   "ema9": 347.06,
+   "ema21": 348.42,
+   "ema50": 344.52,
+   "ema200": 314.94,
+   "rsi": 40.6,
+   "macd": -0.27,
+   "macd_signal": 1.35,
+   "macd_hist": -1.62,
+   "iv": 0.2683,
+   "iv_target": 0.2683,
+   "event": false,
+   "liquid": true,
+   "catalyst": "−1.4%; lost 9/21/50 EMA",
+   "rating": "28B/14H/7S · $350.12",
+   "opt": {
+    "strike": 335.0,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.507,
+    "gamma": 0.0271,
+    "theta": -0.276,
+    "vega": 0.2208,
+    "iv": 0.2683,
+    "mark": 6.2,
+    "oi": 1778
+   },
+   "stars": 4
+  },
+  {
+   "t": "MSFT",
+   "group": "core",
+   "spot": 433.52,
+   "prev_close": 439.91,
+   "chg_pct": -1.45,
+   "high": 443.25,
+   "low": 435.701,
+   "ema9": 460.27,
+   "ema21": 479.13,
+   "ema50": 494.43,
+   "ema200": 472.0,
+   "rsi": 31.8,
+   "macd": -18.35,
+   "macd_signal": -14.59,
+   "macd_hist": -3.76,
+   "iv": 0.3927,
+   "iv_target": 0.3927,
+   "event": false,
+   "liquid": true,
+   "catalyst": "−1.5%; RSI 32, below every EMA",
+   "rating": "58B/3H/0S · $639.36",
+   "opt": {
+    "strike": 435.0,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.502,
+    "gamma": 0.0142,
+    "theta": -0.536,
+    "vega": 0.2866,
+    "iv": 0.3927,
+    "mark": 11.775,
+    "oi": 334
+   },
+   "stars": 4
+  },
+  {
+   "t": "GOOGL",
+   "group": "core",
+   "spot": 270.26,
+   "prev_close": 268.85,
+   "chg_pct": 0.52,
+   "high": 269.72,
+   "low": 262.07,
+   "ema9": 280.27,
+   "ema21": 285.29,
+   "ema50": 300.07,
+   "ema200": 318.25,
+   "rsi": 37.1,
+   "macd": -6.26,
+   "macd_signal": -6.38,
+   "macd_hist": 0.12,
+   "iv": 0.4169,
+   "iv_target": 0.4169,
+   "event": false,
+   "liquid": false,
+   "catalyst": "+0.5% (morning tech bid held)",
+   "rating": "63B/10H/0S · $387.71",
+   "opt": {
+    "strike": 270.0,
+    "type": "C",
+    "exp": "2026-12-24",
+    "delta": 0.518,
+    "gamma": 0.0214,
+    "theta": -0.386,
+    "vega": 0.1782,
+    "iv": 0.4169,
+    "mark": 7.525,
+    "oi": 220
+   }
+  },
+  {
+   "t": "AMZN",
+   "group": "core",
+   "spot": 252.3,
+   "prev_close": 252.39,
+   "chg_pct": -0.04,
+   "high": 255.9,
+   "low": 250.6,
+   "ema9": 255.22,
+   "ema21": 256.28,
+   "ema50": 256.21,
+   "ema200": 248.83,
+   "rsi": 46.7,
+   "macd": -0.72,
+   "macd_signal": -0.1,
+   "macd_hist": -0.63,
+   "iv": 0.3811,
+   "iv_target": 0.3811,
+   "event": false,
+   "liquid": false,
+   "catalyst": "Flat; pinned at the 50 EMA",
+   "rating": "69B/4H/0S · $329.19",
+   "opt": {
+    "strike": 252.5,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.49,
+    "gamma": 0.0252,
+    "theta": -0.302,
+    "vega": 0.1666,
+    "iv": 0.3811,
+    "mark": 6.4,
+    "oi": 81
+   }
+  },
+  {
+   "t": "META",
+   "group": "core",
+   "spot": 663.1,
+   "prev_close": 686.815,
+   "chg_pct": -3.45,
+   "high": 688.0,
+   "low": 660.5301,
+   "ema9": 650.82,
+   "ema21": 639.72,
+   "ema50": 642.54,
+   "ema200": 639.31,
+   "rsi": 62.5,
+   "macd": 6.35,
+   "macd_signal": -1.6,
+   "macd_hist": 7.95,
+   "iv": 0.4674,
+   "iv_target": 0.4674,
+   "event": false,
+   "liquid": false,
+   "catalyst": "−3.5% after a +2.8% Friday — reversal",
+   "rating": "68B/5H/1S · $840.55",
+   "opt": {
+    "strike": 665.0,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.489,
+    "gamma": 0.0078,
+    "theta": -0.984,
+    "vega": 0.4387,
+    "iv": 0.4674,
+    "mark": 20.75,
+    "oi": 53
+   },
+   "pattern": "Reversal: −3.5% after +2.8% Friday"
+  },
+  {
+   "t": "TSLA",
+   "group": "core",
+   "spot": 363.63,
+   "prev_close": 349.17,
+   "chg_pct": 4.14,
+   "high": 352.9499,
+   "low": 343.6,
+   "ema9": 371.13,
+   "ema21": 380.3,
+   "ema50": 379.69,
+   "ema200": 379.75,
+   "rsi": 38.6,
+   "macd": -5.61,
+   "macd_signal": 1.12,
+   "macd_hist": -6.73,
+   "iv": 0.5197,
+   "iv_target": 0.5197,
+   "event": false,
+   "liquid": true,
+   "catalyst": "+4.1% on FSD software releases (reports differ on the reason ⚠️)",
+   "rating": "25B/25H/5S · $415.31",
+   "opt": {
+    "strike": 365.0,
+    "type": "C",
+    "exp": "2026-12-24",
+    "delta": 0.505,
+    "gamma": 0.0127,
+    "theta": -0.643,
+    "vega": 0.2404,
+    "iv": 0.5197,
+    "mark": 12.05,
+    "oi": 817
+   }
+  },
+  {
+   "t": "PLTR",
+   "group": "core",
+   "spot": 178.32,
+   "prev_close": 179.83,
+   "chg_pct": -0.84,
+   "high": 180.998,
+   "low": 173.11,
+   "ema9": 179.39,
+   "ema21": 175.81,
+   "ema50": 175.89,
+   "ema200": 163.64,
+   "rsi": 53.3,
+   "macd": 2.2,
+   "macd_signal": -0.07,
+   "macd_hist": 2.27,
+   "iv": 0.5823,
+   "iv_target": 0.5823,
+   "event": false,
+   "liquid": false,
+   "catalyst": "−0.8%",
+   "rating": "32B/8H/2S · $224.47",
+   "opt": {
+    "strike": 177.5,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.463,
+    "gamma": 0.0232,
+    "theta": -0.33,
+    "vega": 0.1172,
+    "iv": 0.5823,
+    "mark": 6.45,
+    "oi": 212
+   }
+  },
+  {
+   "t": "AMD",
+   "group": "core",
+   "spot": 416.33,
+   "prev_close": 420.28,
+   "chg_pct": -0.94,
+   "high": 424.4,
+   "low": 402.69,
+   "ema9": 433.39,
+   "ema21": 454.74,
+   "ema50": 487.18,
+   "ema200": 444.54,
+   "rsi": 43.2,
+   "macd": -23.8,
+   "macd_signal": -22.95,
+   "macd_hist": -0.85,
+   "iv": 0.8287,
+   "iv_target": 0.8287,
+   "event": false,
+   "liquid": true,
+   "catalyst": "−0.9% after +3.5% at the open (fade)",
+   "rating": "53B/6H/0S · $643.92",
+   "opt": {
+    "strike": 415.0,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.459,
+    "gamma": 0.007,
+    "theta": -1.108,
+    "vega": 0.2739,
+    "iv": 0.8287,
+    "mark": 21.75,
+    "oi": 772
+   }
+  },
+  {
+   "t": "AVGO",
+   "group": "core",
+   "spot": 352.405,
+   "prev_close": 350.8,
+   "chg_pct": 0.46,
+   "high": 353.22,
+   "low": 329.5,
+   "ema9": 327.08,
+   "ema21": 327.13,
+   "ema50": 334.87,
+   "ema200": 351.72,
+   "rsi": 57.4,
+   "macd": -1.58,
+   "macd_signal": -3.53,
+   "macd_hist": 1.96,
+   "iv": 0.5712,
+   "iv_target": 0.5712,
+   "event": false,
+   "liquid": false,
+   "catalyst": "+0.5%; back to its 200 EMA",
+   "rating": "47B/3H/0S · $491.78",
+   "opt": {
+    "strike": 352.5,
+    "type": "C",
+    "exp": "2026-12-24",
+    "delta": 0.522,
+    "gamma": 0.0119,
+    "theta": -0.683,
+    "vega": 0.2326,
+    "iv": 0.5712,
+    "mark": 13.45,
+    "oi": 151
+   }
+  },
+  {
+   "t": "IONQ",
+   "group": "core",
+   "spot": 28.675,
+   "prev_close": 29.0,
+   "chg_pct": -1.12,
+   "high": 29.79,
+   "low": 27.85,
+   "ema9": 29.79,
+   "ema21": 29.18,
+   "ema50": 31.3,
+   "ema200": 38.61,
+   "rsi": 49.0,
+   "macd": 0.08,
+   "macd_signal": -0.63,
+   "macd_hist": 0.7,
+   "iv": 1.0227,
+   "iv_target": 1.0227,
+   "event": false,
+   "liquid": false,
+   "catalyst": "−1.1%",
+   "rating": "15B/3H/0S · $53.19",
+   "opt": {
+    "strike": 28.5,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.45,
+    "gamma": 0.0815,
+    "theta": -0.094,
+    "vega": 0.0188,
+    "iv": 1.0227,
+    "mark": 1.825,
+    "oi": 4
+   }
+  },
+  {
+   "t": "OKLO",
+   "group": "core",
+   "spot": 18.36,
+   "prev_close": 18.13,
+   "chg_pct": 1.27,
+   "high": 18.74,
+   "low": 17.77,
+   "ema9": 19.61,
+   "ema21": 21.14,
+   "ema50": 25.44,
+   "ema200": 43.58,
+   "rsi": 35.9,
+   "macd": -1.83,
+   "macd_signal": -1.85,
+   "macd_hist": 0.01,
+   "iv": 0.9684,
+   "iv_target": 0.9684,
+   "event": false,
+   "liquid": false,
+   "catalyst": "+1.3%",
+   "rating": "14B/8H/1S · $45.00",
+   "opt": {
+    "strike": 18.0,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.419,
+    "gamma": 0.1329,
+    "theta": -0.056,
+    "vega": 0.0119,
+    "iv": 0.9684,
+    "mark": 0.985,
+    "oi": 273
+   }
+  },
+  {
+   "t": "ORKA",
+   "group": "bull",
+   "spot": 112.37,
+   "prev_close": 94.07,
+   "chg_pct": 19.45,
+   "high": 95.71,
+   "low": 93.095,
+   "ema9": 98.45,
+   "ema21": 99.51,
+   "ema50": 96.67,
+   "ema200": 79.2,
+   "rsi": 42.1,
+   "macd": 0.11,
+   "macd_signal": 1.85,
+   "macd_hist": -1.74,
+   "iv": 0.5805,
+   "iv_target": 0.5805,
+   "event": false,
+   "liquid": false,
+   "catalyst": "Phase 2 psoriasis data: +19.5% (CNBC)",
+   "rating": "14B/0H/0S · $152.23",
+   "opt": {
+    "strike": 110.0,
+    "type": "C",
+    "exp": "2027-01-15",
+    "delta": 0.592,
+    "gamma": 0.0201,
+    "theta": -0.124,
+    "vega": 0.1295,
+    "iv": 0.5805,
+    "mark": 9.1,
+    "oi": 51
+   }
+  },
+  {
+   "t": "ORCL",
+   "group": "bull",
+   "spot": 100.18,
+   "prev_close": 97.18,
+   "chg_pct": 3.09,
+   "high": 99.33,
+   "low": 95.35,
+   "ema9": 100.4,
+   "ema21": 106.87,
+   "ema50": 118.23,
+   "ema200": 147.69,
+   "rsi": 37.4,
+   "macd": -7.15,
+   "macd_signal": -6.79,
+   "macd_hist": -0.36,
+   "iv": 1.0937,
+   "iv_target": 1.0937,
+   "event": true,
+   "liquid": true,
+   "catalyst": "**Earnings after today's close** (EPS est. $1.82); +3.1% into the print",
+   "rating": "38B/5H/1S · $228.25",
+   "opt": {
+    "strike": 100.0,
+    "type": "C",
+    "exp": "2026-12-24",
+    "delta": 0.544,
+    "gamma": 0.0218,
+    "theta": -0.365,
+    "vega": 0.0659,
+    "iv": 1.0937,
+    "mark": 7.4,
+    "oi": 795
+   },
+   "pattern": "Earnings tonight (AMC)"
+  },
+  {
+   "t": "BA",
+   "group": "bear",
+   "spot": 152.72,
+   "prev_close": 159.87,
+   "chg_pct": -4.47,
+   "high": 162.43,
+   "low": 158.81,
+   "ema9": 163.93,
+   "ema21": 166.99,
+   "ema50": 175.6,
+   "ema200": 198.77,
+   "rsi": 37.2,
+   "macd": -3.57,
+   "macd_signal": -3.38,
+   "macd_hist": -0.19,
+   "iv": 0.3795,
+   "iv_target": 0.3795,
+   "event": false,
+   "liquid": false,
+   "catalyst": "777X GE9X engine-seal fix failed certification tests: −4.5%",
+   "rating": "29B/4H/0S · $228.33",
+   "opt": {
+    "strike": 152.5,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.476,
+    "gamma": 0.0417,
+    "theta": -0.182,
+    "vega": 0.1007,
+    "iv": 0.3795,
+    "mark": 3.675,
+    "oi": 73
+   }
+  },
+  {
+   "t": "BMY",
+   "group": "bear",
+   "spot": 54.6166,
+   "prev_close": 59.9,
+   "chg_pct": -8.82,
+   "high": 61.57,
+   "low": 59.69,
+   "ema9": 61.87,
+   "ema21": 61.91,
+   "ema50": 61.88,
+   "ema200": 60.05,
+   "rsi": 42.5,
+   "macd": 0.05,
+   "macd_signal": 0.2,
+   "macd_hist": -0.16,
+   "iv": 0.2947,
+   "iv_target": 0.2947,
+   "event": false,
+   "liquid": false,
+   "catalyst": "Milvexian stroke trial missed its primary endpoint: −8.8%",
+   "rating": "12B/18H/1S · $65.09",
+   "opt": {
+    "strike": 55.0,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.543,
+    "gamma": 0.1503,
+    "theta": -0.049,
+    "vega": 0.0359,
+    "iv": 0.2947,
+    "mark": 1.245,
+    "oi": 42
+   }
+  },
+  {
+   "t": "HIMS",
+   "group": "bear",
+   "spot": 11.87,
+   "prev_close": 12.91,
+   "chg_pct": -8.06,
+   "high": 13.4,
+   "low": 12.89,
+   "ema9": 14.27,
+   "ema21": 16.33,
+   "ema50": 20.59,
+   "ema200": 26.98,
+   "rsi": 24.3,
+   "macd": -2.51,
+   "macd_signal": -2.7,
+   "macd_hist": 0.19,
+   "iv": 0.8855,
+   "iv_target": 0.8855,
+   "event": false,
+   "liquid": true,
+   "catalyst": "Barclays downgrade: −8.1%",
+   "rating": "6B/12H/0S · $24.04",
+   "opt": {
+    "strike": 12.0,
+    "type": "P",
+    "exp": "2026-12-24",
+    "delta": -0.499,
+    "gamma": 0.2294,
+    "theta": -0.034,
+    "vega": 0.0078,
+    "iv": 0.8855,
+    "mark": 0.755,
+    "oi": 352
+   }
+  }
+ ],
+ "subtitle": "Test run of the Robinhood routine · intraday Mon Dec 14, 12:25 PM ET · all market data from Robinhood MCP Link · EMAs/RSI/MACD as of Dec 11 close · pivots from Dec 11 H/L/C · Greeks/IV = Dec 24 expiry (Christmas-week weekly) · ⚠️ = unverified",
+ "macro": {
+  "rows": [
+   [
+    "S&P 500 (SPX)",
+    "**7,027.75**",
+    "−0.55%",
+    "Morning bounce (+0.5% at 10:15) has faded",
+    "caution"
+   ],
+   [
+    "Nasdaq-100 (NDX)",
+    "**26,170.95**",
+    "−0.54%",
+    "Last week: NDX −2.5%, S&P −3% after the Fed's hike signal ⚠️",
+    "caution"
+   ],
+   [
+    "Russell 2000 (IWM)",
+    "$262.06",
+    "−0.45%",
+    "",
+    "caution"
+   ],
+   [
+    "Dow (DIA)",
+    "$487.31",
+    "−0.59%",
+    "Boeing −4.5% weighs",
+    "bear"
+   ],
+   [
+    "VIX",
+    "**24.05**",
+    "+3.4%",
+    "Last 6 closes: 21.67 → 23.26 → 21.83 → 20.73 → **26.23** → 23.25",
+    "caution"
+   ],
+   [
+    "Treasuries (TLT / IEF)",
+    "$82.34 / $92.01",
+    "+0.68% / +0.31%",
+    "Yields lower ⚠️ levels not pulled",
+    "caution"
+   ],
+   [
+    "Dollar (UUP)",
+    "$30.31",
+    "+0.46%",
+    "Firmer",
+    "caution"
+   ],
+   [
+    "Crude (USO / BNO)",
+    "$130.38 / $55.82",
+    "+1.17% / +0.67%",
+    "",
+    "caution"
+   ],
+   [
+    "Gold (GLD)",
+    "$335.14",
+    "−1.66%",
+    "",
+    "bear"
+   ],
+   [
+    "Bitcoin",
+    "**$46,722**",
+    "−1.2%",
+    "Down from ~$58.5K on Nov 25",
+    "bear"
+   ]
+  ],
+  "events": [
+   [
+    "Tonight AMC",
+    "**Oracle earnings** (EPS est. $1.82, verified by Robinhood's calendar) — AI data-center capex bellwether; options imply a large move (IV 109%)"
+   ],
+   [
+    "Last week",
+    "Fed signaled further **rate hikes**; hot inflation report; S&P −3% on the week ⚠️"
+   ],
+   [
+    "Today",
+    "BMY −8.8% (milvexian stroke trial miss) · BA −4.5% (777X engine-seal fix failed certification) · HIMS −8.1% (Barclays downgrade) · ORKA +19.5% (psoriasis phase 2) · TSLA +4.1% ⚠️ reason unverified"
+   ],
+   [
+    "Holiday",
+    "Christmas Day closed (Fri 12/25); **Dec 24 closes 1:00 PM** and is this week's options expiry"
+   ]
+  ],
+  "bias": "**Bias: 🟠 NEUTRAL leaning risk-off.** A morning rebound from last week's selloff faded by midday: S&P −0.55%, VIX back above 24, mega-cap tech red except GOOGL/AVGO/TSLA. Oracle tonight is the AI-capex catalyst for the whole group."
+ },
+ "em_notes": [
+  [
+   "Expiry",
+   "Greeks and strikes use **Thu Dec 24** (Christmas Friday is a holiday) — 8 sessions, the last a 1 PM half-day"
+  ],
+  [
+   "🔴 Event",
+   "ORCL Dec 24 IV 109% — tonight's earnings; post-print IV crush expected"
+  ],
+  [
+   "🔴 Elevated",
+   "IONQ 102% · OKLO 97% · HIMS 89% · AMD 83%"
+  ],
+  [
+   "🟢 Cheapest",
+   "AAPL 27% · BMY 29% · BA 38% · AMZN 38% · MSFT 39% — cheap defined-risk direction"
+  ]
+ ],
+ "deep_dive": [
+  {
+   "title": "NVDA short — engine BEAR (−5), IV 65%",
+   "sent": "bear",
+   "rows": [
+    [
+     "TA",
+     "Below every EMA (200 EMA **$193.33**, 9 EMA $135.89); RSI 32.6; MACD bear"
+    ],
+    [
+     "Levels",
+     "PP **$126.78** · S1 **$124.63** · S2 **$121.74**"
+    ],
+    [
+     "Fundamentals",
+     "54 Buy / 14 Hold / 2 Sell; mean PT $226.25"
+    ],
+    [
+     "Options",
+     "Dec 24 125P OI **5,026** · 120P OI **7,951** — deepest liquidity today"
+    ],
+    [
+     "Structure",
+     "**Dec 24 125/120 put spread @ $1.98** (5.125 − 3.15) · max $5 · BE **$123.03** · 1.53 : 1"
+    ],
+    [
+     "Entry / target / stop",
+     "Below PP $126.78 → S1 $124.63 → S2 $121.74 · stop: close **> $127.53**"
+    ]
+   ]
+  },
+  {
+   "title": "AAPL short — engine BEAR (−3), IV 27%",
+   "sent": "bear",
+   "rows": [
+    [
+     "TA",
+     "Lost 9/21/50 EMA; RSI 40.6; MACD bear cross; 200 EMA far below at $314.94"
+    ],
+    [
+     "Levels",
+     "S2 **$335.51** (below) · S1 $337.08 · PP $339.72"
+    ],
+    [
+     "Options",
+     "Dec 24 335P OI 1,778 · 320P OI 1,337; IV only 27%"
+    ],
+    [
+     "Structure",
+     "**Dec 24 335/320 put spread @ $4.46** (6.30 − 1.845) · max $15 · BE **$330.55** · 2.37 : 1"
+    ],
+    [
+     "Entry / target / stop",
+     "Stay below S2 $335.51 → −1w EM ≈ $321 · stop: close **> $337.08**"
+    ]
+   ]
+  },
+  {
+   "title": "MSFT short — engine BEAR (−5), IV 39%",
+   "sent": "bear",
+   "rows": [
+    [
+     "TA",
+     "Below every EMA including the 200 ($472.00); RSI 31.8 — near oversold"
+    ],
+    [
+     "Levels",
+     "S1 **$435.99** · S2 **$432.07** · PP $439.62"
+    ],
+    [
+     "Structure",
+     "**Dec 24 435/430 put spread @ $2.40** (11.825 − 9.425) · max $5 · BE **$432.60** · 1.08 : 1"
+    ],
+    [
+     "Entry / target / stop",
+     "Below S1 → S2 $432.07 · stop: close **> $439.62**"
+    ]
+   ]
+  }
+ ],
+ "deep_dive_note": "**Rejected by the rules:** PLTR (engine bull +5) — the 177.5/180 call spread costs $1.30 for $2.50 max (0.92 : 1, pays less than it risks) and the 177.5C has only 85 OI. **ORCL** — earnings tonight; the engine says no trade into the print. **HIMS** — RSI 24, blocked as oversold.",
+ "top_plays": [
+  {
+   "sent": "bear",
+   "title": "SHORT NVDA · Dec 24 $125/$120 put spread · $1.98 debit",
+   "paras": [
+    "Full bear structure (below every EMA, RSI 33), engine score −5, and the most liquid chain on the board (OI 5K / 8K).",
+    "**Math:** max $5 vs $1.98 → **1.53 : 1**; breakeven **$123.03**; targets S1 $124.63 → S2 $121.74.",
+    "**Risk:** an Oracle beat tonight could lift AI names. **Stop:** close > **$127.53** (Friday close) or −50%."
+   ]
+  },
+  {
+   "sent": "bear",
+   "title": "SHORT AAPL · Dec 24 $335/$320 put spread · $4.46 debit",
+   "paras": [
+    "Lost its 9/21/50 EMAs with a fresh MACD bear cross, and IV is only 27% — the cheapest premium in the universe.",
+    "**Math:** max $15 vs $4.46 → **2.37 : 1**; breakeven **$330.55**.",
+    "**Risk:** defensive buyers step in near the 50 EMA. **Stop:** close > S1 **$337.08**."
+   ]
+  },
+  {
+   "sent": "bear",
+   "title": "SHORT MSFT · Dec 24 $435/$430 put spread · $2.40 debit",
+   "paras": [
+    "Below its 200 EMA and every short-term average; tight 5-wide spread targeting S2 $432.07.",
+    "**Math:** max $5 vs $2.40 → **1.08 : 1** — the weakest ratio of the three; breakeven **$432.60**.",
+    "**Risk:** RSI 32 is close to oversold — a bounce is likely first. **These three are one tech-short bet: 2% NAV total.** **Stop:** close > **$439.62**."
+   ]
+  }
+ ],
+ "avoid": [
+  [
+   "🔴 ORCL options",
+   "Event / IV crush",
+   "Earnings tonight, IV 109% — buying premium before the print loses to the crush"
+  ],
+  [
+   "🔴 PLTR call spread",
+   "Poor payoff",
+   "177.5/180 costs $1.30 for $2.50 (0.92 : 1)"
+  ],
+  [
+   "🔴 HIMS",
+   "Falling knife",
+   "RSI 24 after a downgrade; engine blocks new shorts"
+  ],
+  [
+   "🔴 IONQ, BMY, BA, AMZN, META chains",
+   "Thin",
+   "ATM OI 4 / 42 / 73 / 81 / 53 — trade stock or skip"
+  ],
+  [
+   "🟠 Christmas-week expiry",
+   "Half-day",
+   "Dec 24 expires at a 1 PM close — exit before the last morning"
+  ]
+ ],
+ "risk": [
+  [
+   "VIX",
+   "**24.05** (+3.4%)",
+   "🟠"
+  ],
+  [
+   "Equity put/call",
+   "⚠️ not verified",
+   "—"
+  ],
+  [
+   "Breadth",
+   "⚠️ A/D not verified · proxy RSP −0.31% vs SPY −0.49%",
+   "🟠"
+  ],
+  [
+   "Leading sectors",
+   "Utilities XLU +1.08% · Real estate XLRE +0.52% · Discretionary XLY +0.28%",
+   "🟢 defensive"
+  ],
+  [
+   "Lagging sectors",
+   "**Semis SMH −1.54%** · Comm XLC −1.44% · Materials XLB −1.07% · Tech XLK −0.73%",
+   "🔴"
+  ],
+  [
+   "Crude 1d",
+   "USO +1.17%",
+   "🟠"
+  ],
+  [
+   "Rates",
+   "TLT +0.68% (yields lower) ⚠️ 10Y−2Y not pulled",
+   "🟠"
+  ],
+  [
+   "Dollar",
+   "UUP +0.46%",
+   "🟠"
+  ],
+  [
+   "**Overall bias**",
+   "**NEUTRAL leaning risk-off**",
+   "🟠"
+  ]
+ ],
+ "calendar": [
+  [
+   "Mon 12/14",
+   "AMC",
+   "**Oracle earnings**",
+   "AI capex read-through for NVDA/AMD/AVGO"
+  ],
+  [
+   "This week",
+   "—",
+   "Economic data ⚠️",
+   "Not verified — check a live calendar"
+  ],
+  [
+   "Fri 12/18",
+   "—",
+   "Monthly options expiration",
+   "Pin risk"
+  ],
+  [
+   "Thu 12/24",
+   "1:00 PM close",
+   "Half-day · Dec 24 weeklies expire",
+   "Today's trade ideas expire here"
+  ],
+  [
+   "Fri 12/25",
+   "—",
+   "**Market closed** (Christmas)",
+   ""
+  ]
+ ],
+ "rules": [
+  [
+   "Max allocation",
+   "VIX 24 (< 25) → **2% NAV per play**; the three tech shorts share **one 2% bucket**"
+  ],
+  [
+   "Profit taking",
+   "Half off at **+50%**; close at 75–80% of max value — don't hold into the Dec 24 half-day"
+  ],
+  [
+   "Stop loss",
+   "**−50% of debit** or the underlying stop on a **daily close**"
+  ],
+  [
+   "Credit floor",
+   "Skip credit spreads collecting **< ¼ of width** at mid"
+  ],
+  [
+   "Reward : risk",
+   "Skip debit spreads paying **< 1 : 1** (today: PLTR)"
+  ],
+  [
+   "Events",
+   "No new positions in ORCL until after tonight's report"
+  ]
+ ],
+ "unverified": "Last week's Fed/inflation details, TSLA's catalyst, economic calendar for this week, Treasury yields and 2s10s, DXY / oil levels, equity put/call, NYSE/Nasdaq A/D, short interest, insider activity. Intraday snapshot ≈ 12:25 PM ET.",
+ "sources": [
+  [
+   "Robinhood MCP Link — all quotes, bars, indicators, options, ratings, earnings calendar, VIX/SPX/NDX",
+   "https://robinhood.com"
+  ],
+  [
+   "AP via Daily Herald — Dec 14",
+   "https://www.dailyherald.com/2026/12/14/wall-street-economy-updates/"
+  ],
+  [
+   "CNBC — biggest movers Dec 14",
+   "https://www.cnbc.com/2026/12/14/stocks-making-big-moves-today-live-updates.html"
+  ],
+  [
+   "24/7 Wall St. — Dec 14",
+   "https://247wallst.com/investing/2026/12/14/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-8/"
+  ],
+  [
+   "Investrade — mid-morning Dec 14",
+   "https://investrade.com/mid-morning-look-december-14-2026/"
+  ],
+  [
+   "Bloomberg via BNN",
+   "https://www.bnnbloomberg.ca/markets/dow-jones/2026/12/14/world-shares-mostly-gain-after-ai-stocks-steady-on-wall-street/"
+  ]
+ ]
+}
