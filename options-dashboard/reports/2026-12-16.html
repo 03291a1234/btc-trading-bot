@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Options Dashboard</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14171c;--mute:#5b6370;--line:#e3e6eb;--head:#eef1f5;--g:#0f7b3f;--gbg:#e6f4ec;--o:#a85d00;--obg:#fdf1e1;--r:#b42318;--rbg:#fdecea;--acc:#2b59c3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#171a20;--ink:#e7e9ee;--mute:#9aa3b2;--line:#2a2f38;--head:#1f232b;--g:#4ccb7f;--gbg:#14281c;--o:#f0a640;--obg:#2e2311;--r:#ff6b5f;--rbg:#331614;--acc:#7aa2ff}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#171a20;--ink:#e7e9ee;--mute:#9aa3b2;--line:#2a2f38;--head:#1f232b;--g:#4ccb7f;--gbg:#14281c;--o:#f0a640;--obg:#2e2311;--r:#ff6b5f;--rbg:#331614;--acc:#7aa2ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:17px;margin:32px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:14px;margin:18px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.sub{color:var(--mute);margin:0 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+nav a{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}
+nav a:hover{border-color:var(--acc)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+td.w{white-space:normal;min-width:220px}
+th{background:var(--head);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.g{color:var(--g)}.o{color:var(--o)}.r{color:var(--r)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.pg{background:var(--gbg);color:var(--g)}.po{background:var(--obg);color:var(--o)}.pr{background:var(--rbg);color:var(--r)}
+.bias{margin:12px 0 0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--obg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h4{margin:0 0 6px;font-size:15px}
+.card p{margin:6px 0}
+.note{color:var(--mute);font-size:12px;margin-top:8px}
+.warn{background:var(--obg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:16px;font-size:13px}
+.disc{margin-top:24px;padding:14px;border-radius:10px;background:var(--head);font-size:13px}
+a{color:var(--acc)}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;margin:14px -16px 0;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tabs button{flex:0 0 auto;font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button:hover{border-color:var(--acc)}
+.tabs button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tn{display:inline-block;font-size:11px;opacity:.7;margin-right:6px}
+.panel{display:none}.panel.on{display:block}
+body.all .panel{display:block}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.pager button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.pager button[disabled]{opacity:.35;cursor:default}
+body.all .pager{display:none}
+th{top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Options Dashboard — Wed Dec 16, 2026</h1>
+<p class="sub">Scheduled run · pre-market Wed Dec 16, 8:40 AM ET · all market data from Robinhood MCP Link · spot = pre-market last trade · EMAs/RSI/MACD and pivots from Dec 15 close/H/L/C · Greeks/IV/spread marks = Dec 15 close on the Dec 24 expiry (options don&#x27;t trade pre-market) · ⚠️ = unverified</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="tlevels" data-tab="levels" aria-controls="panel-levels"><span class="tn">★</span>Key Levels</button>
+<button role="tab" id="tideas" data-tab="ideas" aria-controls="panel-ideas"><span class="tn">★</span>Trade Ideas</button>
+<button role="tab" id="ts1" data-tab="s1" aria-controls="panel-s1"><span class="tn">1</span>Macro</button>
+<button role="tab" id="ts2" data-tab="s2" aria-controls="panel-s2"><span class="tn">2</span>Universe</button>
+<button role="tab" id="ts3" data-tab="s3" aria-controls="panel-s3"><span class="tn">3</span>Technicals</button>
+<button role="tab" id="ts4" data-tab="s4" aria-controls="panel-s4"><span class="tn">4</span>Greeks &amp; EM</button>
+<button role="tab" id="ts5" data-tab="s5" aria-controls="panel-s5"><span class="tn">5</span>Deep Dive</button>
+<button role="tab" id="ts6" data-tab="s6" aria-controls="panel-s6"><span class="tn">6</span>Top 3</button>
+<button role="tab" id="ts7" data-tab="s7" aria-controls="panel-s7"><span class="tn">7</span>Avoid</button>
+<button role="tab" id="ts8" data-tab="s8" aria-controls="panel-s8"><span class="tn">8</span>Risk</button>
+<button role="tab" id="ts9" data-tab="s9" aria-controls="panel-s9"><span class="tn">9</span>Calendar</button>
+<button role="tab" id="ts10" data-tab="s10" aria-controls="panel-s10"><span class="tn">10</span>Rules</button>
+<button role="tab" id="tall" data-tab="all">All</button>
+</div>
+<section class="panel" id="panel-levels" role="tabpanel" aria-labelledby="tlevels">
+<h2>Key Levels <span class="note">(classic pivots from prior session · EMAs as of prior close)</span></h2>
+<div class="tw"><table>
+<tr><th>Ticker</th><th class="num">Spot</th><th class="num">Prev close</th><th class="num">S2</th><th class="num">S1</th><th class="num">PP</th><th class="num">R1</th><th class="num">R2</th><th class="num">9 EMA</th><th class="num">21 EMA</th><th class="num">50 EMA</th><th class="num">200 EMA</th><th class="num">1d EM ±</th><th class="num">1w 1σ range</th><th>vs PP</th></tr>
+<tr><td><b>NVDA</b></td><td class="num"><b>121.55</b></td><td class="num">119.22</td><td class="num">116.18</td><td class="num"><b>117.70</b></td><td class="num"><b>120.63</b></td><td class="num"><b>122.15</b></td><td class="num">125.09</td><td class="num">130.59</td><td class="num">144.41</td><td class="num">168.92</td><td class="num">191.90</td><td class="num">6.64</td><td class="num">106.71 – 136.39</td><td><span class="g">above</span></td></tr>
+<tr><td><b>AAPL</b></td><td class="num"><b>327.92</b></td><td class="num">327.68</td><td class="num">323.81</td><td class="num"><b>325.75</b></td><td class="num"><b>329.56</b></td><td class="num"><b>331.50</b></td><td class="num">335.31</td><td class="num">340.88</td><td class="num">345.23</td><td class="num">343.41</td><td class="num">315.24</td><td class="num">6.22</td><td class="num">314.01 – 341.83</td><td><span class="r">below</span></td></tr>
+<tr><td><b>MSFT</b></td><td class="num"><b>423.96</b></td><td class="num">422.28</td><td class="num">411.79</td><td class="num"><b>417.03</b></td><td class="num"><b>426.67</b></td><td class="num"><b>431.91</b></td><td class="num">441.55</td><td class="num">447.54</td><td class="num">469.75</td><td class="num">489.10</td><td class="num">471.08</td><td class="num">11.39</td><td class="num">398.50 – 449.42</td><td><span class="r">below</span></td></tr>
+<tr><td><b>GOOGL</b></td><td class="num"><b>264.00</b></td><td class="num">262.57</td><td class="num">256.95</td><td class="num"><b>259.76</b></td><td class="num"><b>265.04</b></td><td class="num"><b>267.85</b></td><td class="num">273.13</td><td class="num">274.54</td><td class="num">281.68</td><td class="num">297.34</td><td class="num">317.19</td><td class="num">7.92</td><td class="num">246.29 – 281.71</td><td><span class="r">below</span></td></tr>
+<tr><td><b>AMZN</b></td><td class="num"><b>251.38</b></td><td class="num">250.87</td><td class="num">245.04</td><td class="num"><b>247.95</b></td><td class="num"><b>253.74</b></td><td class="num"><b>256.65</b></td><td class="num">262.44</td><td class="num">254.04</td><td class="num">255.54</td><td class="num">255.89</td><td class="num">248.90</td><td class="num">6.42</td><td class="num">237.02 – 265.74</td><td><span class="r">below</span></td></tr>
+<tr><td><b>META</b></td><td class="num"><b>668.49</b></td><td class="num">657.72</td><td class="num">643.91</td><td class="num"><b>650.82</b></td><td class="num"><b>664.61</b></td><td class="num"><b>671.52</b></td><td class="num">685.31</td><td class="num">653.53</td><td class="num">642.96</td><td class="num">643.76</td><td class="num">639.69</td><td class="num">15.35</td><td class="num">634.16 – 702.82</td><td><span class="g">above</span></td></tr>
+<tr><td><b>TSLA</b></td><td class="num"><b>370.40</b></td><td class="num">366.18</td><td class="num">356.91</td><td class="num"><b>361.55</b></td><td class="num"><b>370.28</b></td><td class="num"><b>374.92</b></td><td class="num">383.65</td><td class="num">368.77</td><td class="num">377.55</td><td class="num">378.52</td><td class="num">379.45</td><td class="num">10.05</td><td class="num">347.92 – 392.88</td><td><span class="g">above</span></td></tr>
+<tr><td><b>PLTR</b></td><td class="num"><b>178.80</b></td><td class="num">177.96</td><td class="num">171.71</td><td class="num"><b>174.84</b></td><td class="num"><b>178.62</b></td><td class="num"><b>181.75</b></td><td class="num">185.54</td><td class="num">178.54</td><td class="num">176.01</td><td class="num">175.97</td><td class="num">163.91</td><td class="num">6.59</td><td class="num">164.07 – 193.53</td><td><span class="g">above</span></td></tr>
+<tr><td><b>AMD</b></td><td class="num"><b>442.90</b></td><td class="num">415.79</td><td class="num">392.68</td><td class="num"><b>404.24</b></td><td class="num"><b>415.24</b></td><td class="num"><b>426.80</b></td><td class="num">437.80</td><td class="num">425.89</td><td class="num">447.38</td><td class="num">481.42</td><td class="num">443.90</td><td class="num">11.16</td><td class="num">417.95 – 467.85</td><td><span class="g">above</span></td></tr>
+<tr><td><b>AVGO</b></td><td class="num"><b>361.59</b></td><td class="num">349.95</td><td class="num">343.45</td><td class="num"><b>346.70</b></td><td class="num"><b>352.96</b></td><td class="num"><b>356.21</b></td><td class="num">362.47</td><td class="num">335.02</td><td class="num">330.94</td><td class="num">335.96</td><td class="num">351.67</td><td class="num">8.36</td><td class="num">342.89 – 380.29</td><td><span class="g">above</span></td></tr>
+<tr><td><b>IONQ</b></td><td class="num"><b>29.96</b></td><td class="num">29.76</td><td class="num">27.23</td><td class="num"><b>28.49</b></td><td class="num"><b>29.49</b></td><td class="num"><b>30.75</b></td><td class="num">31.75</td><td class="num">29.56</td><td class="num">29.17</td><td class="num">31.13</td><td class="num">38.42</td><td class="num">1.94</td><td class="num">25.62 – 34.30</td><td><span class="g">above</span></td></tr>
+<tr><td><b>OKLO</b></td><td class="num"><b>18.40</b></td><td class="num">18.23</td><td class="num">16.90</td><td class="num"><b>17.57</b></td><td class="num"><b>18.06</b></td><td class="num"><b>18.73</b></td><td class="num">19.22</td><td class="num">19.14</td><td class="num">20.65</td><td class="num">24.89</td><td class="num">43.08</td><td class="num">1.17</td><td class="num">15.79 – 21.01</td><td><span class="g">above</span></td></tr>
+<tr><td><b>JBL</b></td><td class="num"><b>284.00</b></td><td class="num">237.56</td><td class="num">229.38</td><td class="num"><b>233.47</b></td><td class="num"><b>237.83</b></td><td class="num"><b>241.92</b></td><td class="num">246.27</td><td class="num">237.86</td><td class="num">243.28</td><td class="num">259.58</td><td class="num">283.09</td><td class="num">15.23</td><td class="num">249.94 – 318.06</td><td><span class="g">above</span></td></tr>
+<tr><td><b>MU</b></td><td class="num"><b>777.42</b></td><td class="num">743.26</td><td class="num">719.36</td><td class="num"><b>731.31</b></td><td class="num"><b>753.95</b></td><td class="num"><b>765.90</b></td><td class="num">788.54</td><td class="num">725.12</td><td class="num">727.74</td><td class="num">786.43</td><td class="num">756.51</td><td class="num">32.30</td><td class="num">705.19 – 849.65</td><td><span class="g">above</span></td></tr>
+<tr><td><b>ARM</b></td><td class="num"><b>166.01</b></td><td class="num">156.44</td><td class="num">149.14</td><td class="num"><b>152.79</b></td><td class="num"><b>157.81</b></td><td class="num"><b>161.46</b></td><td class="num">166.48</td><td class="num">158.68</td><td class="num">168.59</td><td class="num">194.53</td><td class="num">219.84</td><td class="num">9.67</td><td class="num">144.39 – 187.63</td><td><span class="g">above</span></td></tr>
+<tr><td><b>BMY</b></td><td class="num"><b>53.40</b></td><td class="num">53.50</td><td class="num">52.22</td><td class="num"><b>52.86</b></td><td class="num"><b>53.71</b></td><td class="num"><b>54.35</b></td><td class="num">55.20</td><td class="num">59.08</td><td class="num">60.56</td><td class="num">61.29</td><td class="num">59.93</td><td class="num">1.07</td><td class="num">51.02 – 55.78</td><td><span class="r">below</span></td></tr>
+<tr><td><b>BA</b></td><td class="num"><b>150.24</b></td><td class="num">150.17</td><td class="num">147.29</td><td class="num"><b>148.73</b></td><td class="num"><b>151.06</b></td><td class="num"><b>152.50</b></td><td class="num">154.83</td><td class="num">159.13</td><td class="num">164.15</td><td class="num">173.68</td><td class="num">197.82</td><td class="num">3.59</td><td class="num">142.21 – 158.27</td><td><span class="r">below</span></td></tr>
+</table></div>
+<p class="note">PP = (H+L+C)/3 of prior session; R1 = 2·PP−L; S1 = 2·PP−H; R2 = PP+(H−L); S2 = PP−(H−L). On a large gap, price can open beyond R2/S2 — then the EMAs and 1σ band are the next reference levels.</p>
+</section>
+<section class="panel" id="panel-ideas" role="tabpanel" aria-labelledby="tideas">
+<h2>Trade Ideas <span class="note">(rule-based from key levels + market regime)</span></h2>
+<div class="bias"><b>Regime:</b> VIX 24.44 · bias RISK-ON · target expiry <b>2026-12-24</b> (first Friday ≥ 7 DTE). Strikes are rounded to standard increments — confirm they are listed and price at the mid before entering.</div>
+<div class="tw" style="margin-top:12px"><table>
+<tr><th>Ticker</th><th>Setup</th><th class="num">Trend</th><th>IV</th><th>Structure</th><th>Legs</th><th>Entry trigger</th><th>Target</th><th>Stop</th><th class="num">Max risk</th></tr>
+<tr><td><b>META</b></td><td><span class="pill pg">🟢 BULL</span></td><td class="num">+5</td><td>NORMAL 36%</td><td>Call debit spread</td><td class="w">Buy 670.00C / Sell 680.00C</td><td class="w">Hold above PP 664.61; add on break of R1 671.52</td><td>R1 671.52 → R2 685.31</td><td>Close &lt; PDC 657.72</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>PLTR</b></td><td><span class="pill pg">🟢 BULL</span></td><td class="num">+5</td><td>NORMAL 58%</td><td>Call debit spread</td><td class="w">Buy 180.00C / Sell 182.50C</td><td class="w">Hold above 9EMA 178.54; add on break of R1 181.75</td><td>R1 181.75 → R2 185.54</td><td>Close &lt; 21EMA 176.01</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>AVGO</b></td><td><span class="pill pg">🟢 BULL</span></td><td class="num">+5</td><td>NORMAL 37%</td><td>Call debit spread</td><td class="w">Buy 360.00C / Sell 365.00C</td><td class="w">Hold above R1 356.21; add on break of R2 362.47</td><td>R2 362.47</td><td>Close &lt; R1 356.21</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>JBL</b></td><td><span class="pill pg">🟢 BULL</span></td><td class="num">+3</td><td>HIGH 85%</td><td>Bull put credit spread</td><td class="w">Sell 245.00P / Buy 240.00P · thin chain: limit at mid or trade stock</td><td class="w">Hold above 200EMA 283.09; no overhead level — trail</td><td>+1w EM 318.06</td><td>Close &lt; 50EMA 259.58</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>IONQ</b></td><td><span class="pill pg">🟢 BULL</span></td><td class="num">+1</td><td>HIGH 103%</td><td>Bull put credit spread</td><td class="w">Sell 25.00P / Buy 24.00P</td><td class="w">Hold above PDC 29.76; add on break of R1 30.75</td><td>R1 30.75 → 50EMA 31.13</td><td>Close &lt; 21EMA 29.17</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>MU</b></td><td><span class="pill pg">🟢 BULL</span></td><td class="num">+1</td><td>NORMAL 66%</td><td>Call debit spread (event — defined risk only)</td><td class="w">Buy 780.00C / Sell 790.00C</td><td class="w">Hold above R1 765.90; add on break of 50EMA 786.43</td><td>50EMA 786.43 → R2 788.54</td><td>Close &lt; R1 765.90</td><td class="num">0.5% NAV</td></tr>
+<tr><td><b>MSFT</b></td><td><span class="pill pr">🔴 BEAR</span></td><td class="num">-5</td><td>NORMAL 43%</td><td>Put debit spread</td><td class="w">Buy 425.00P / Sell 420.00P</td><td class="w">Stay below PP 426.67; add on break of PDC 422.28</td><td>PDC 422.28 → S1 417.03</td><td>Close &gt; R1 431.91</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>GOOGL</b></td><td><span class="pill pr">🔴 BEAR</span></td><td class="num">-5</td><td>NORMAL 48%</td><td>Put debit spread</td><td class="w">Buy 265.00P / Sell 260.00P</td><td class="w">Stay below PP 265.04; add on break of PDC 262.57</td><td>PDC 262.57 → S1 259.76</td><td>Close &gt; R1 267.85</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>BMY</b></td><td><span class="pill pr">🔴 BEAR</span></td><td class="num">-5</td><td>LOW 32%</td><td>Put debit spread</td><td class="w">Buy 52.50P / Sell 50.00P</td><td class="w">Stay below PDC 53.50; add on break of S1 52.86</td><td>S1 52.86 → S2 52.22</td><td>Close &gt; R1 54.35</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>BA</b></td><td><span class="pill pr">🔴 BEAR</span></td><td class="num">-5</td><td>NORMAL 38%</td><td>Put debit spread</td><td class="w">Buy 150.00P / Sell 147.50P</td><td class="w">Stay below PP 151.06; add on break of S1 148.73</td><td>S1 148.73 → S2 147.29</td><td>Close &gt; R1 152.50</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>NVDA</b></td><td><span class="pill po">🟠 NEUTRAL</span></td><td class="num">-5</td><td>HIGH 87%</td><td>Iron condor</td><td class="w">Sell 105.00P / 137.50C, wings 2.50</td><td class="w">Range PP 120.63 – R1 122.15 holds</td><td>50% of credit</td><td>Close beyond 105.00 / 137.50</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>OKLO</b></td><td><span class="pill po">🟠 NEUTRAL</span></td><td class="num">-3</td><td>HIGH 101%</td><td>Iron condor</td><td class="w">Sell 15.50P / 21.50C, wings 0.50</td><td class="w">Range PDC 18.23 – R1 18.73 holds</td><td>50% of credit</td><td>Close beyond 15.50 / 21.50</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>ARM</b></td><td><span class="pill po">🟠 NEUTRAL</span></td><td class="num">-3</td><td>HIGH 92%</td><td>Iron condor</td><td class="w">Sell 142.50P / 190.00C, wings 2.50</td><td class="w">Range R1 161.46 – R2 166.48 holds</td><td>50% of credit</td><td>Close beyond 142.50 / 190.00</td><td class="num">2.0% NAV</td></tr>
+<tr><td><b>AAPL</b></td><td><span class="pill pr">🔴 BEAR</span></td><td class="num">-3</td><td>LOW 30%</td><td>No trade</td><td class="w">—</td><td class="w">RISK-ON tape and above 200 EMA</td><td>—</td><td>—</td><td class="num">—</td></tr>
+<tr><td><b>AMZN</b></td><td><span class="pill pr">🔴 BEAR</span></td><td class="num">-3</td><td>NORMAL 41%</td><td>No trade</td><td class="w">—</td><td class="w">RISK-ON tape and above 200 EMA</td><td>—</td><td>—</td><td class="num">—</td></tr>
+<tr><td><b>TSLA</b></td><td><span class="pill po">🟠 NEUTRAL</span></td><td class="num">-5</td><td>NORMAL 43%</td><td>No trade</td><td class="w">—</td><td class="w">Alert: long &gt; R1 374.92 · short &lt; 9EMA 368.77</td><td>—</td><td>—</td><td class="num">—</td></tr>
+<tr><td><b>AMD</b></td><td><span class="pill po">🟠 NEUTRAL</span></td><td class="num">-5</td><td>NORMAL 40%</td><td>No trade</td><td class="w">—</td><td class="w">Alert: long &gt; 200EMA 443.90 · short &lt; R2 437.80</td><td>—</td><td>—</td><td class="num">—</td></tr>
+</table></div>
+<details class="note" style="margin-top:10px"><summary>Rules used</summary><pre style="white-space:pre-wrap">Key levels  : classic floor pivots from the prior session (PP, R1/R2, S1/S2),
+              9/21/50/200 EMA, prior close, 1-day and 1-week 1σ expected move.
+Trend score : +1/-1 each for spot vs 21 EMA, spot vs 50 EMA, spot vs 200 EMA,
+              9 EMA vs 21 EMA, MACD histogram sign  -&gt; range -5..+5.
+Direction   : BULL if score &gt;= +1 and spot &gt;= PP; BEAR if score &lt;= -1 and spot &lt; PP;
+              otherwise NEUTRAL.
+Levels used : all of S2/S1/PP/R1/R2, prior close, 9/21/50/200 EMA, sorted around the
+              live price -&gt; nearest support / resistance (handles gaps past R2/S2). RSI &gt; 75 blocks new bull entries, RSI &lt; 25 blocks
+              new bear entries (stretched).
+IV regime   : LOW &lt; 35%, NORMAL 35-70%, HIGH &gt; 70% (absolute; no IV-rank feed).
+Structure   : BULL + LOW/NORMAL IV  -&gt; call debit spread  (long ~ATM, short at first resistance within +1w EM)
+              BULL + HIGH IV        -&gt; bull put credit spr (short below support and -1w EM, 1 strike wide)
+              BEAR + LOW/NORMAL IV  -&gt; put debit spread   (long ~ATM, short at first support within -1w EM)
+              BEAR + HIGH IV        -&gt; bear call credit spr (short above resistance and +1w EM, 1 strike wide)
+              NEUTRAL + HIGH IV     -&gt; iron condor, shorts at ±1w EM
+              NEUTRAL otherwise     -&gt; no trade; alert on break of nearest resistance / support
+Event       : earnings/binary event before expiry -&gt; debit spreads only, size 0.5%.
+Market      : VIX &gt; 25 halves size; RISK-OFF skips bull ideas below the 200 EMA;
+              RISK-ON skips bear ideas above the 200 EMA.
+Expiry      : first Friday &gt;= 7 calendar days out (no &lt;7 DTE without a catalyst).
+Credit floor: a credit spread must collect &gt;= 1/4 of its width at mid; otherwise skip it
+              (or move the short strike closer if that still clears the level).
+IV input    : strikes use &quot;iv_target&quot; (ATM IV of the target expiry) when supplied, else &quot;iv&quot;.
+Size        : 2% NAV max risk (1% if VIX &gt; 25, 0.5% on events).
+Stops       : bull -&gt; daily close below the nearest support at least 1/3 of a 1-day EM away;
+              bear -&gt; daily close above the equivalent resistance.
+              Spread: exit at -50% of debit / 2x credit received.
+Targets     : take half at +50%, close at 75-80% of max value.</pre></details>
+</section>
+<section class="panel" id="panel-s1" role="tabpanel" aria-labelledby="ts1">
+<h2>1 · Macro Pulse</h2>
+<div class="tw"><table>
+<tr><th>Asset</th><th>Level</th><th>Chg</th><th>Read</th></tr>
+<tr><td>S&amp;P 500 (SPX)</td><td><b><b>6,893.46</b></b></td><td>−1.30%</td><td class="w"><span class="pill po">🟠</span> Tuesday close (low of day); SPY <b>$692.30</b> pre-mkt (+0.54%)</td></tr>
+<tr><td>Nasdaq-100 (NDX)</td><td><b><b>25,728.48</b></b></td><td>−0.86%</td><td class="w"><span class="pill pg">🟢</span> QQQ <b>$634.84</b> pre-mkt (+1.33%) — tech leads the bounce</td></tr>
+<tr><td>Russell 2000 (IWM)</td><td><b>$257.27</b></td><td>+0.27%</td><td class="w"><span class="pill po">🟠</span> Pre-mkt</td></tr>
+<tr><td>Dow (DIA)</td><td><b>$477.45</b></td><td>−0.02%</td><td class="w"><span class="pill pr">🔴</span> Dow −1.62% Tuesday ⚠️ (news report)</td></tr>
+<tr><td>VIX</td><td><b><b>24.44</b></b></td><td>−3.8%</td><td class="w"><span class="pill po">🟠</span> Closes: 12/11 23.25 → 12/14 24.61 → 12/15 <b>25.40</b></td></tr>
+<tr><td>Treasuries (TLT)</td><td><b>$81.74</b></td><td>−0.72%</td><td class="w"><span class="pill pr">🔴</span> Yields higher ⚠️ levels not pulled</td></tr>
+<tr><td>Semis (SMH)</td><td><b><b>$424.32</b></b></td><td>+3.60%</td><td class="w"><span class="pill pg">🟢</span> Chip rebound: AMD +6.5%, ARM +6.1%, MRVL +4.8%, MU +4.6%</td></tr>
+<tr><td>Bitcoin</td><td><b><b>$43,800</b></b></td><td>−2.6%</td><td class="w"><span class="pill pr">🔴</span> vs $44,983 prior</td></tr>
+</table></div>
+<h3>Data &amp; overnight</h3>
+<div class="tw"><table>
+<tr><th>When</th><th>Event</th></tr>
+<tr><td>8:30 AM today</td><td class="w"><b>November retail sales</b> ⚠️ figures not verified at run time</td></tr>
+<tr><td>Tuesday</td><td class="w">S&amp;P −1.30% to the low of the day; Oracle gap faded; VIX closed 25.40. Further Fed hikes are the market&#x27;s worry ⚠️</td></tr>
+<tr><td>Pre-market</td><td class="w">Chip rebound led by NVDA after positive Trump comments on Jensen Huang ⚠️ · <b>JBL +19.5%</b> (EPS $4.96 vs $3.95) · Nasdaq-100 futures ≈ +1.1% ⚠️</td></tr>
+<tr><td>This week</td><td class="w"><b>Micron earnings Thu AMC</b> (EPS est. $38.36) · Accenture/Nike Thu · monthly opex Fri 12/18</td></tr>
+</table></div>
+<div class="bias"><b>Bias: 🟢 RISK-ON pre-market (chip-led), 🔴 bearish trend underneath.</b> Futures are bouncing after a second straight down day, but Monday&#x27;s and Tuesday&#x27;s opening rallies both faded into the close. VIX is still above 24. Wait for retail sales and the first 30 minutes; favour names already above their EMAs (AVGO, META, PLTR) for longs.</div>
+</section>
+<section class="panel" id="panel-s2" role="tabpanel" aria-labelledby="ts2">
+<h2>2 · Universe Main Grid</h2>
+<h3>A + B · Mag 7 + watchlist</h3>
+<div class="tw"><table>
+<tr><th>Ticker</th><th>Sent.</th><th>Price</th><th>%Chg</th><th>Vol</th><th>Catalyst</th><th>Rating / mean PT</th><th>Support</th><th>Resistance</th><th>EM ±$ (1d)</th><th>IV %</th><th>Conv.</th></tr>
+<tr><td><b>AVGO</b></td><td><span class="pill pg">🟢</span></td><td><b>361.59</b></td><td><span class="g">+3.33%</span></td><td>⚠️</td><td class="w">+3.3% pre-mkt; MACD positive, back above the 200 EMA</td><td class="w">48B/3H/0S · $491.89</td><td class="w">R1 <b>356.21</b> / PP <b>352.96</b></td><td class="w">R2 <b>362.47</b></td><td>8.36</td><td>36.7</td><td>★★★★★</td></tr>
+<tr><td><b>META</b></td><td><span class="pill pg">🟢</span></td><td><b>668.49</b></td><td><span class="g">+1.64%</span></td><td>⚠️</td><td class="w">+1.6% pre-mkt; still the only Mag-7 name above all four EMAs</td><td class="w">68B/5H/1S · $840.55</td><td class="w">PP <b>664.61</b> / PDC <b>657.72</b></td><td class="w">R1 <b>671.52</b> / R2 <b>685.31</b></td><td>15.35</td><td>36.5</td><td>★★★★☆</td></tr>
+<tr><td><b>MSFT</b></td><td><span class="pill pr">🔴</span></td><td><b>423.96</b></td><td><span class="g">+0.40%</span></td><td>⚠️</td><td class="w">Gave back Tuesday&#x27;s ORCL gap (434 → 422); RSI 28 oversold</td><td class="w">58B/3H/0S · $637.40</td><td class="w">PDC <b>422.28</b> / S1 <b>417.03</b></td><td class="w">PP <b>426.67</b> / R1 <b>431.91</b></td><td>11.39</td><td>42.6</td><td>★★★★☆</td></tr>
+<tr><td><b>AMD</b></td><td><span class="pill po">🟠</span></td><td><b>442.90</b></td><td><span class="g">+6.52%</span></td><td>⚠️</td><td class="w"><b>+6.5% pre-mkt</b> — leading the chip rebound ahead of MU earnings ⚠️ no single catalyst confirmed</td><td class="w">53B/6H/0S · $643.92</td><td class="w">R2 <b>437.80</b> / R1 <b>426.80</b></td><td class="w">200EMA <b>443.90</b> / 21EMA <b>447.38</b></td><td>11.16</td><td>40.0</td><td>★★★☆☆</td></tr>
+<tr><td><b>NVDA</b></td><td><span class="pill po">🟠</span></td><td><b>121.55</b></td><td><span class="g">+1.95%</span></td><td>⚠️</td><td class="w">+2.0% pre-mkt on positive Trump comments about Jensen Huang ⚠️ (news report) after Tuesday&#x27;s −3.6%</td><td class="w">54B/14H/2S · $226.25</td><td class="w">PP <b>120.63</b> / PDC <b>119.22</b></td><td class="w">R1 <b>122.15</b> / R2 <b>125.09</b></td><td>6.64</td><td>86.7</td><td>★★★☆☆</td></tr>
+<tr><td><b>GOOGL</b></td><td><span class="pill pr">🔴</span></td><td><b>264.00</b></td><td><span class="g">+0.54%</span></td><td>⚠️</td><td class="w">+0.5% pre-mkt; below all four EMAs</td><td class="w">63B/10H/0S · $387.71</td><td class="w">PDC <b>262.57</b> / S1 <b>259.76</b></td><td class="w">PP <b>265.04</b> / R1 <b>267.85</b></td><td>7.92</td><td>47.6</td><td>★★★☆☆</td></tr>
+<tr><td><b>PLTR</b></td><td><span class="pill pg">🟢</span></td><td><b>178.80</b></td><td><span class="g">+0.47%</span></td><td>⚠️</td><td class="w">Held green Tuesday (+1.2%) while the Nasdaq fell; +0.5% pre-mkt</td><td class="w">32B/8H/2S · $224.47</td><td class="w">9EMA <b>178.54</b> / PDC <b>177.96</b></td><td class="w">R1 <b>181.75</b> / R2 <b>185.54</b></td><td>6.59</td><td>58.5</td><td>★★★☆☆</td></tr>
+<tr><td><b>TSLA</b></td><td><span class="pill po">🟠</span></td><td><b>370.40</b></td><td><span class="g">+1.15%</span></td><td>⚠️</td><td class="w">+1.2% pre-mkt; pinned between 9 EMA and the 21/50/200 EMA wall ($377–379)</td><td class="w">25B/25H/5S · $415.31</td><td class="w">9EMA <b>368.77</b> / PDC <b>366.18</b></td><td class="w">R1 <b>374.92</b> / 21EMA <b>377.55</b></td><td>10.05</td><td>43.1</td><td>★★☆☆☆</td></tr>
+<tr><td><b>OKLO</b></td><td><span class="pill po">🟠</span></td><td><b>18.40</b></td><td><span class="g">+0.93%</span></td><td>⚠️</td><td class="w">+0.9% pre-mkt; −57% below 200 EMA; 18.5P OI 28</td><td class="w">14B/9H/2S · $43.50</td><td class="w">PDC <b>18.23</b> / PP <b>18.06</b></td><td class="w">R1 <b>18.73</b> / 9EMA <b>19.14</b></td><td>1.17</td><td>100.8</td><td>★★☆☆☆</td></tr>
+<tr><td><b>IONQ</b></td><td><span class="pill pg">🟢</span></td><td><b>29.96</b></td><td><span class="g">+0.67%</span></td><td>⚠️</td><td class="w">+4.8% Tuesday; MACD crossed positive</td><td class="w">15B/3H/0S · $53.19</td><td class="w">PDC <b>29.76</b> / 9EMA <b>29.56</b></td><td class="w">R1 <b>30.75</b> / 50EMA <b>31.13</b></td><td>1.94</td><td>102.9</td><td>★★☆☆☆</td></tr>
+<tr><td><b>AMZN</b></td><td><span class="pill pr">🔴</span></td><td><b>251.38</b></td><td><span class="g">+0.20%</span></td><td>⚠️</td><td class="w">Failed at the EMA cluster Tuesday (259.52 high → 250.87 close); retail sales today</td><td class="w">69B/4H/0S · $329.19</td><td class="w">PDC <b>250.87</b> / 200EMA <b>248.90</b></td><td class="w">PP <b>253.74</b> / 9EMA <b>254.04</b></td><td>6.42</td><td>40.6</td><td>★★☆☆☆</td></tr>
+<tr><td><b>AAPL</b></td><td><span class="pill pr">🔴</span></td><td><b>327.92</b></td><td><span class="g">+0.07%</span></td><td>⚠️</td><td class="w">Flat pre-mkt; closed on its low Tuesday, below the 50 EMA</td><td class="w">28B/14H/7S · $351.07</td><td class="w">S1 <b>325.75</b> / S2 <b>323.81</b></td><td class="w">PP <b>329.56</b> / R1 <b>331.50</b></td><td>6.22</td><td>30.1</td><td>★★☆☆☆</td></tr>
+</table></div>
+<h3>C · Top bullish (3)</h3>
+<div class="tw"><table>
+<tr><th>Ticker</th><th>Sent.</th><th>Price</th><th>%Chg</th><th>Vol</th><th>Catalyst</th><th>Rating / mean PT</th><th>Support</th><th>Resistance</th><th>EM ±$ (1d)</th><th>IV %</th><th>Conv.</th></tr>
+<tr><td><b>MU</b></td><td><span class="pill pg">🟢</span></td><td><b>777.42</b></td><td><span class="g">+4.60%</span></td><td>⚠️</td><td class="w">+4.6% pre-mkt; <b>earnings Thu 12/17 AMC</b> (EPS est. $38.36)</td><td class="w">51B/4H/0S · $1,479.47</td><td class="w">R1 <b>765.90</b> / 200EMA <b>756.51</b></td><td class="w">50EMA <b>786.43</b> / R2 <b>788.54</b></td><td>32.30</td><td>66.0</td><td>★★★☆☆</td></tr>
+<tr><td><b>JBL</b></td><td><span class="pill pg">🟢</span></td><td><b>284.00</b></td><td><span class="g">+19.55%</span></td><td>⚠️</td><td class="w"><b>FQ1 beat</b> — EPS $4.96 vs $3.95 est. (Robinhood calendar); <b>+19.5% pre-mkt</b> to the 200 EMA</td><td class="w">13B/0H/0S · $390.50</td><td class="w">200EMA <b>283.09</b> / 50EMA <b>259.58</b></td><td class="w">—</td><td>15.23</td><td>85.1</td><td>★★☆☆☆</td></tr>
+<tr><td><b>ARM</b></td><td><span class="pill po">🟠</span></td><td><b>166.01</b></td><td><span class="g">+6.12%</span></td><td>⚠️</td><td class="w">+6.1% pre-mkt with the chip group; still −24% below 200 EMA</td><td class="w">31B/12H/2S · $259.06</td><td class="w">R1 <b>161.46</b> / 9EMA <b>158.68</b></td><td class="w">R2 <b>166.48</b> / 21EMA <b>168.59</b></td><td>9.67</td><td>92.5</td><td>★★☆☆☆</td></tr>
+</table></div>
+<h3>D · Top bearish (2)</h3>
+<div class="tw"><table>
+<tr><th>Ticker</th><th>Sent.</th><th>Price</th><th>%Chg</th><th>Vol</th><th>Catalyst</th><th>Rating / mean PT</th><th>Support</th><th>Resistance</th><th>EM ±$ (1d)</th><th>IV %</th><th>Conv.</th></tr>
+<tr><td><b>BA</b></td><td><span class="pill pr">🔴</span></td><td><b>150.24</b></td><td><span class="g">+0.05%</span></td><td>⚠️</td><td class="w">Flat pre-mkt; RSI 29, MACD falling; 777X certification setback</td><td class="w">29B/4H/0S · $228.33</td><td class="w">S1 <b>148.73</b> / S2 <b>147.29</b></td><td class="w">PP <b>151.06</b> / R1 <b>152.50</b></td><td>3.59</td><td>37.9</td><td>★★★★☆</td></tr>
+<tr><td><b>BMY</b></td><td><span class="pill pr">🔴</span></td><td><b>53.40</b></td><td><span class="r">-0.19%</span></td><td>⚠️</td><td class="w">Fourth lower close since the milvexian trial miss; RSI 28</td><td class="w">12B/18H/1S · $64.35</td><td class="w">S1 <b>52.86</b> / S2 <b>52.22</b></td><td class="w">PDC <b>53.50</b> / PP <b>53.71</b></td><td>1.07</td><td>31.7</td><td>★★★☆☆</td></tr>
+</table></div>
+<p class="note">Support/resistance = nearest levels around spot from pivots, prior close and 9/21/50/200 EMA. Sentiment and stars default to the Trade Ideas engine (trend score, setup, liquidity).</p>
+</section>
+<section class="panel" id="panel-s3" role="tabpanel" aria-labelledby="ts3">
+<h2>3 · EMA / Technical Stack</h2>
+<div class="tw"><table>
+<tr><th>Ticker</th><th>Price</th><th>9 EMA</th><th>21 EMA</th><th>50 EMA</th><th>200 EMA</th><th>Stack</th><th>RSI</th><th>MACD (hist)</th><th>Pattern / flags</th></tr>
+<tr><td><b>META</b></td><td>668.49</td><td>653.53</td><td>642.96</td><td>643.76</td><td>639.69</td><td><span class="pill po">🟠 MIXED</span> px above all</td><td>54.1</td><td><span class="g">Bull +5.68</span></td><td></td></tr>
+<tr><td><b>PLTR</b></td><td>178.80</td><td>178.54</td><td>176.01</td><td>175.97</td><td>163.91</td><td><span class="pill pg">🟢 BULL</span></td><td>51.8</td><td><span class="g">Bull +1.16</span></td><td></td></tr>
+<tr><td><b>AVGO</b></td><td>361.59</td><td>335.02</td><td>330.94</td><td>335.96</td><td>351.67</td><td><span class="pill po">🟠 MIXED</span> px above all</td><td>57.0</td><td><span class="g">Bull +3.70</span></td><td>Gap above R2 ($362) — MACD positive, above all EMAs</td></tr>
+<tr><td><b>JBL</b></td><td>284.00</td><td>237.86</td><td>243.28</td><td>259.58</td><td>283.09</td><td><span class="pill po">🟠 MIXED</span> px above all</td><td>44.6</td><td><span class="g">Bull +0.56</span></td><td>Earnings gap +19.5% straight to the 200 EMA ($283)</td></tr>
+<tr><td><b>IONQ</b></td><td>29.96</td><td>29.56</td><td>29.17</td><td>31.13</td><td>38.42</td><td><span class="pill po">🟠 MIXED</span> &lt;200 &lt;50</td><td>50.9</td><td><span class="g">Bull +0.42</span></td><td></td></tr>
+<tr><td><b>MU</b></td><td>777.42</td><td>725.12</td><td>727.74</td><td>786.43</td><td>756.51</td><td><span class="pill po">🟠 MIXED</span> &lt;50</td><td>50.4</td><td><span class="g">Bull +14.58</span></td><td>Gap above R1 into the 50 EMA ($786) before Thursday&#x27;s print</td></tr>
+<tr><td><b>AAPL</b></td><td>327.92</td><td>340.88</td><td>345.23</td><td>343.41</td><td>315.24</td><td><span class="pill po">🟠 MIXED</span> &lt;50 &lt;21</td><td>33.1</td><td><span class="r">Bear -2.85</span></td><td></td></tr>
+<tr><td><b>AMZN</b></td><td>251.38</td><td>254.04</td><td>255.54</td><td>255.89</td><td>248.90</td><td><span class="pill po">🟠 MIXED</span> &lt;50 &lt;21</td><td>45.5</td><td><span class="r">Bear -0.72</span></td><td></td></tr>
+<tr><td><b>OKLO</b></td><td>18.40</td><td>19.14</td><td>20.65</td><td>24.89</td><td>43.08</td><td><span class="pill pr">🔴 BEAR</span></td><td>36.7</td><td><span class="g">Bull +0.03</span></td><td></td></tr>
+<tr><td><b>ARM</b></td><td>166.01</td><td>158.68</td><td>168.59</td><td>194.53</td><td>219.84</td><td><span class="pill po">🟠 MIXED</span> &lt;200 &lt;50 &lt;21</td><td>41.7</td><td><span class="g">Bull +0.95</span></td><td></td></tr>
+<tr><td><b>NVDA</b></td><td>121.55</td><td>130.59</td><td>144.41</td><td>168.92</td><td>191.90</td><td><span class="pill pr">🔴 BEAR</span></td><td><b>29.4</b></td><td><span class="r">Bear -0.50</span></td><td>Oversold</td></tr>
+<tr><td><b>MSFT</b></td><td>423.96</td><td>447.54</td><td>469.75</td><td>489.10</td><td>471.08</td><td><span class="pill po">🟠 MIXED</span> &lt;200 &lt;50 &lt;21</td><td><b>27.8</b></td><td><span class="r">Bear -4.69</span></td><td>ORCL gap fully faded — close near the low</td></tr>
+<tr><td><b>GOOGL</b></td><td>264.00</td><td>274.54</td><td>281.68</td><td>297.34</td><td>317.19</td><td><span class="pill pr">🔴 BEAR</span></td><td>34.1</td><td><span class="r">Bear -1.04</span></td><td></td></tr>
+<tr><td><b>TSLA</b></td><td>370.40</td><td>368.77</td><td>377.55</td><td>378.52</td><td>379.45</td><td><span class="pill po">🟠 MIXED</span> &lt;200 &lt;50 &lt;21</td><td>45.4</td><td><span class="r">Bear -4.79</span></td><td></td></tr>
+<tr><td><b>AMD</b></td><td>442.90</td><td>425.89</td><td>447.38</td><td>481.42</td><td>443.90</td><td><span class="pill po">🟠 MIXED</span> &lt;200 &lt;50 &lt;21</td><td>43.0</td><td><span class="r">Bear -0.69</span></td><td>Gap over Tuesday&#x27;s high (426) into the 200 EMA ($444)</td></tr>
+<tr><td><b>BMY</b></td><td>53.40</td><td>59.08</td><td>60.56</td><td>61.29</td><td>59.93</td><td><span class="pill po">🟠 MIXED</span> &lt;200 &lt;50 &lt;21</td><td><b>28.4</b></td><td><span class="r">Bear -0.90</span></td><td>Oversold</td></tr>
+<tr><td><b>BA</b></td><td>150.24</td><td>159.13</td><td>164.15</td><td>173.68</td><td>197.82</td><td><span class="pill pr">🔴 BEAR</span></td><td><b>28.9</b></td><td><span class="r">Bear -1.19</span></td><td>Oversold</td></tr>
+</table></div>
+</section>
+<section class="panel" id="panel-s4" role="tabpanel" aria-labelledby="ts4">
+<h2>4 · Greeks &amp; Expected Move</h2>
+<p class="note">ATM option marks. Θ and ν per share (ν per 1 IV pt). EM = spot × IV × √(days/252); 1w = 5 sessions.</p>
+<div class="tw"><table>
+<tr><th>Ticker</th><th>Spot</th><th>ATM strike / exp</th><th>Type</th><th>Δ</th><th>Γ</th><th>Θ/day</th><th>ν</th><th>IV %</th><th>1d EM ±%</th><th>1w EM ±$</th></tr>
+<tr><td><b>NVDA</b></td><td>121.55</td><td>122.00 / 12-24</td><td>P</td><td>-0.481</td><td>0.0253</td><td>-0.38</td><td>0.073</td><td>86.7</td><td>5.5%</td><td>14.84</td></tr>
+<tr><td><b>AAPL</b></td><td>327.92</td><td>327.50 / 12-24</td><td>P</td><td>-0.472</td><td>0.0271</td><td>-0.34</td><td>0.195</td><td>30.1</td><td>1.9%</td><td>13.91</td></tr>
+<tr><td><b>MSFT</b></td><td>423.96</td><td>425.00 / 12-24</td><td>P</td><td>-0.500</td><td>0.0148</td><td>-0.64</td><td>0.253</td><td>42.6</td><td>2.7%</td><td>25.46</td></tr>
+<tr><td><b>GOOGL</b></td><td>264.00</td><td>265.00 / 12-24</td><td>P</td><td>-0.502</td><td>0.0213</td><td>-0.44</td><td>0.158</td><td>47.6</td><td>3.0%</td><td>17.71</td></tr>
+<tr><td><b>AMZN</b></td><td>251.38</td><td>252.50 / 12-24</td><td>C</td><td>0.487</td><td>0.0261</td><td>-0.39</td><td>0.150</td><td>40.6</td><td>2.6%</td><td>14.36</td></tr>
+<tr><td><b>META</b></td><td>668.49</td><td>670.00 / 12-24</td><td>C</td><td>0.504</td><td>0.0109</td><td>-0.93</td><td>0.399</td><td>36.5</td><td>2.3%</td><td>34.33</td></tr>
+<tr><td><b>TSLA</b></td><td>370.40</td><td>370.00 / 12-24</td><td>C</td><td>0.526</td><td>0.0167</td><td>-0.60</td><td>0.221</td><td>43.1</td><td>2.7%</td><td>22.48</td></tr>
+<tr><td><b>PLTR</b></td><td>178.80</td><td>177.50 / 12-24</td><td>C</td><td>0.555</td><td>0.0252</td><td>-0.39</td><td>0.106</td><td>58.5</td><td>3.7%</td><td>14.73</td></tr>
+<tr><td><b>AMD</b></td><td>442.90</td><td>442.50 / 12-24</td><td>C</td><td>0.536</td><td>0.0149</td><td>-0.67</td><td>0.264</td><td>40.0</td><td>2.5%</td><td>24.95</td></tr>
+<tr><td><b>AVGO</b></td><td>361.59</td><td>362.50 / 12-24</td><td>C</td><td>0.501</td><td>0.0201</td><td>-0.51</td><td>0.216</td><td>36.7</td><td>2.3%</td><td>18.70</td></tr>
+<tr><td><b>IONQ</b></td><td>29.96</td><td>30.00 / 12-24</td><td>C</td><td>0.514</td><td>0.0869</td><td>-0.11</td><td>0.018</td><td>102.9</td><td>6.5%</td><td>4.34</td></tr>
+<tr><td><b>OKLO</b></td><td>18.40</td><td>18.50 / 12-24</td><td>P</td><td>-0.505</td><td>0.1449</td><td>-0.07</td><td>0.011</td><td>100.8</td><td>6.3%</td><td>2.61</td></tr>
+<tr><td><b>JBL</b></td><td>284.00</td><td>285.00 / 12-24</td><td>C</td><td>0.089</td><td>0.0053</td><td>-0.30</td><td>0.057</td><td>85.1</td><td>5.4%</td><td>34.06</td></tr>
+<tr><td><b>MU</b></td><td>777.42</td><td>780.00 / 12-24</td><td>C</td><td>0.508</td><td>0.0052</td><td>-1.91</td><td>0.464</td><td>66.0</td><td>4.2%</td><td>72.23</td></tr>
+<tr><td><b>ARM</b></td><td>166.01</td><td>165.00 / 12-24</td><td>C</td><td>0.378</td><td>0.0176</td><td>-0.51</td><td>0.089</td><td>92.5</td><td>5.8%</td><td>21.62</td></tr>
+<tr><td><b>BMY</b></td><td>53.40</td><td>53.00 / 12-24</td><td>P</td><td>-0.403</td><td>0.1530</td><td>-0.06</td><td>0.031</td><td>31.7</td><td>2.0%</td><td>2.38</td></tr>
+<tr><td><b>BA</b></td><td>150.24</td><td>150.00 / 12-24</td><td>P</td><td>-0.475</td><td>0.0469</td><td>-0.20</td><td>0.089</td><td>37.9</td><td>2.4%</td><td>8.03</td></tr>
+</table></div>
+<h3>Expected-move bands (1 week)</h3>
+<div class="tw"><table>
+<tr><th>Ticker</th><th>Lower 2σ</th><th>Lower 1σ</th><th>Spot</th><th>Upper 1σ</th><th>Upper 2σ</th></tr>
+<tr><td><b>NVDA</b></td><td>91.86</td><td><b>106.71</b></td><td>121.55</td><td><b>136.39</b></td><td>151.24</td></tr>
+<tr><td><b>AAPL</b></td><td>300.10</td><td><b>314.01</b></td><td>327.92</td><td><b>341.83</b></td><td>355.74</td></tr>
+<tr><td><b>MSFT</b></td><td>373.03</td><td><b>398.50</b></td><td>423.96</td><td><b>449.42</b></td><td>474.89</td></tr>
+<tr><td><b>GOOGL</b></td><td>228.58</td><td><b>246.29</b></td><td>264.00</td><td><b>281.71</b></td><td>299.42</td></tr>
+<tr><td><b>AMZN</b></td><td>222.66</td><td><b>237.02</b></td><td>251.38</td><td><b>265.74</b></td><td>280.10</td></tr>
+<tr><td><b>META</b></td><td>599.83</td><td><b>634.16</b></td><td>668.49</td><td><b>702.82</b></td><td>737.15</td></tr>
+<tr><td><b>TSLA</b></td><td>325.44</td><td><b>347.92</b></td><td>370.40</td><td><b>392.88</b></td><td>415.36</td></tr>
+<tr><td><b>PLTR</b></td><td>149.34</td><td><b>164.07</b></td><td>178.80</td><td><b>193.53</b></td><td>208.26</td></tr>
+<tr><td><b>AMD</b></td><td>393.00</td><td><b>417.95</b></td><td>442.90</td><td><b>467.85</b></td><td>492.80</td></tr>
+<tr><td><b>AVGO</b></td><td>324.18</td><td><b>342.89</b></td><td>361.59</td><td><b>380.29</b></td><td>399.00</td></tr>
+<tr><td><b>IONQ</b></td><td>21.28</td><td><b>25.62</b></td><td>29.96</td><td><b>34.30</b></td><td>38.64</td></tr>
+<tr><td><b>OKLO</b></td><td>13.17</td><td><b>15.79</b></td><td>18.40</td><td><b>21.01</b></td><td>23.63</td></tr>
+<tr><td><b>JBL</b></td><td>215.88</td><td><b>249.94</b></td><td>284.00</td><td><b>318.06</b></td><td>352.12</td></tr>
+<tr><td><b>MU</b></td><td>632.96</td><td><b>705.19</b></td><td>777.42</td><td><b>849.65</b></td><td>921.88</td></tr>
+<tr><td><b>ARM</b></td><td>122.77</td><td><b>144.39</b></td><td>166.01</td><td><b>187.63</b></td><td>209.25</td></tr>
+<tr><td><b>BMY</b></td><td>48.63</td><td><b>51.02</b></td><td>53.40</td><td><b>55.78</b></td><td>58.17</td></tr>
+<tr><td><b>BA</b></td><td>134.19</td><td><b>142.21</b></td><td>150.24</td><td><b>158.27</b></td><td>166.29</td></tr>
+</table></div>
+<h3>What the moves mean</h3>
+<div class="tw"><table>
+<tr><th>Topic</th><th>Read</th></tr>
+<tr><td>Expiry</td><td class="w"><b>Thu Dec 24</b> (Christmas Friday closed) — 7 sessions incl. a 1 PM half-day; Robinhood sells out at 12:30 PM ET</td></tr>
+<tr><td>🔴 Event</td><td class="w"><b>MU</b> — earnings Thu AMC inside the window (IV 66%); 0.5% size, debit spreads only</td></tr>
+<tr><td>🔴 Elevated</td><td class="w">IONQ 103% · OKLO 101% · ARM 92% · NVDA 87% · JBL 85% (pre-print, will crush)</td></tr>
+<tr><td>🟢 Cheapest</td><td class="w">AAPL 30% · BMY 32% · META 36% · AVGO 37% · BA 38% — defined-risk debit spreads</td></tr>
+<tr><td>Stale marks</td><td class="w">Option marks are Tuesday&#x27;s close; today&#x27;s spreads reprice with the gap — use the limits in Top Plays</td></tr>
+</table></div>
+</section>
+<section class="panel" id="panel-s5" role="tabpanel" aria-labelledby="ts5">
+<h2>5 · Deep Dive</h2>
+<h3><span class="pill pg">🟢</span> AVGO long — engine BULL (+5), IV 37%</h3>
+<div class="tw"><table>
+<tr><th></th><th></th></tr>
+<tr><td>TA</td><td class="w">Above all four EMAs (200 <b>$351.67</b>, 9 $335.02); RSI 57; MACD hist <b>+3.70</b></td></tr>
+<tr><td>Levels</td><td class="w">R1 <b>$356.21</b> · R2 <b>$362.47</b> · PP $352.96 (pre-mkt $361.59)</td></tr>
+<tr><td>Fundamentals</td><td class="w">48 Buy / 3 Hold / 0 Sell; mean PT <b>$491.89</b></td></tr>
+<tr><td>Options</td><td class="w">360C OI 814 · 365C OI 324</td></tr>
+<tr><td>Structure</td><td class="w"><b>Dec 24 360/365 call spread $1.57</b> (Tue close 8.70 − 7.13) · max $5 · <b>2.18 : 1</b> · limit ≤ $2.50</td></tr>
+<tr><td>Entry / target / stop</td><td class="w">Hold &gt; R1 $356.21; add &gt; R2 $362.47 → $365 · stop: close <b>&lt; $356.21</b></td></tr>
+</table></div>
+<h3><span class="pill pg">🟢</span> META long — engine BULL (+5), IV 36%</h3>
+<div class="tw"><table>
+<tr><th></th><th></th></tr>
+<tr><td>TA</td><td class="w">Above all four EMAs; RSI 54; MACD hist +5.68</td></tr>
+<tr><td>Levels</td><td class="w">PP <b>$664.61</b> · R1 <b>$671.52</b> · R2 $685.31</td></tr>
+<tr><td>Fundamentals</td><td class="w">68 Buy / 5 Hold / 1 Sell; mean PT $840.55</td></tr>
+<tr><td>Options</td><td class="w">670C OI 312 · 680C OI 777</td></tr>
+<tr><td>Structure</td><td class="w"><b>Dec 24 670/680 call spread $3.80</b> (14.23 − 10.43) · max $10 · <b>1.63 : 1</b> · limit ≤ $5.00</td></tr>
+<tr><td>Entry / target / stop</td><td class="w">Hold &gt; PP $664.61; add &gt; R1 $671.52 → R2 $685 · stop: close <b>&lt; $657.72</b></td></tr>
+</table></div>
+<h3><span class="pill pr">🔴</span> BA short — engine BEAR (−5), IV 38%</h3>
+<div class="tw"><table>
+<tr><th></th><th></th></tr>
+<tr><td>TA</td><td class="w">Below every EMA (9 $159.13, 200 $197.82); RSI 28.9; MACD hist −1.18 widening</td></tr>
+<tr><td>Levels</td><td class="w">PP <b>$151.06</b> · S1 <b>$148.73</b> · S2 $147.29</td></tr>
+<tr><td>Fundamentals</td><td class="w">29 Buy / 4 Hold; mean PT $228.33 · 777X certification setback</td></tr>
+<tr><td>Options</td><td class="w">150P OI 635 · 148P OI 193 (no 147.5 strike listed — 148 used)</td></tr>
+<tr><td>Structure</td><td class="w"><b>Dec 24 150/148 put spread $0.87</b> (3.25 − 2.38) · max $2 · <b>1.30 : 1</b> · limit ≤ $0.95</td></tr>
+<tr><td>Entry / target / stop</td><td class="w">Stay &lt; PP $151.06 → S1 $148.73 → $148 · stop: close <b>&gt; $152.50</b></td></tr>
+</table></div>
+<h3><span class="pill pr">🔴</span> MSFT short — engine BEAR (−5), IV 43%</h3>
+<div class="tw"><table>
+<tr><th></th><th></th></tr>
+<tr><td>TA</td><td class="w">Below every EMA; RSI <b>27.8</b> (oversold, not blocked); MACD hist −4.69</td></tr>
+<tr><td>Levels</td><td class="w">PP <b>$426.67</b> · PDC $422.28 · S1 <b>$417.03</b></td></tr>
+<tr><td>Fundamentals</td><td class="w">58 Buy / 3 Hold; mean PT $637.40</td></tr>
+<tr><td>Options</td><td class="w">425P OI 472 · <b>420P OI 2,411</b></td></tr>
+<tr><td>Structure</td><td class="w">Dec 24 425/420 put spread <b>$2.18</b> (11.23 − 9.05) · max $5 · <b>1.29 : 1</b> · limit ≤ $2.50</td></tr>
+<tr><td>Entry / target / stop</td><td class="w">Only if the chip bounce fails below PP $426.67 · stop: close <b>&gt; $431.91</b></td></tr>
+</table></div>
+<div class="warn"><b>Rejected by the rules:</b> GOOGL 265/260 put — $2.50 for $5 (1.00 : 1, no edge). <b>PLTR 180/182.5 call</b> — $1.15 for $2.50 (1.17 : 1), passes but weakest. <b>JBL / IONQ</b> bull put credit spreads and <b>NVDA / OKLO / ARM</b> iron condors — high-IV names on a gap day; JBL 285C OI 8, OKLO 18.5P OI 28. <b>MU</b> — event (earnings Thu), 0.5% size only. <b>AAPL / AMZN</b> shorts — blocked: RISK-ON tape and above the 200 EMA.</div>
+</section>
+<section class="panel" id="panel-s6" role="tabpanel" aria-labelledby="ts6">
+<h2>6 · Top 3 Plays</h2>
+<div class="cards"><div class="card"><h4><span class="pill pg">🟢</span> LONG AVGO · Dec 24 $360/$365 call spread · $1.57 debit</h4><p>Full bull stack (above all EMAs, MACD positive) and +3.3% pre-mkt in the chip rebound — engine +5, best reward : risk on the board.</p><p><b>Math:</b> max $5 vs $1.57 → <b>2.18 : 1</b> at Tuesday&#x27;s closing marks; it reprices with the gap — <b>pay no more than $2.50</b> (keeps 1 : 1).</p><p><b>Trigger:</b> holds above R1 <b>$356.21</b> after 9:45. <b>Stop:</b> close &lt; <b>$356.21</b> or −50% of debit.</p></div><div class="card"><h4><span class="pill pg">🟢</span> LONG META · Dec 24 $670/$680 call spread · $3.80 debit</h4><p>Still the only Mag-7 name above all four EMAs; MACD bull cross holding; +1.6% pre-mkt.</p><p><b>Math:</b> max $10 vs $3.80 → <b>1.63 : 1</b>; <b>limit ≤ $5.00</b>. Target R1 $671.52 → R2 $685.31.</p><p><b>Trigger:</b> holds above PP <b>$664.61</b>. <b>Stop:</b> close &lt; <b>$657.72</b> or −50%. AVGO + META share one 2% long-tech bucket.</p></div><div class="card"><h4><span class="pill pr">🔴</span> SHORT BA · Dec 24 $150/$148 put spread · $0.87 debit</h4><p>Non-tech hedge for the two longs: below every EMA, MACD widening lower, flat pre-mkt while tech bounces.</p><p><b>Math:</b> max $2 vs $0.87 → <b>1.30 : 1</b>; BE $149.13; <b>limit ≤ $0.95</b>. Targets S1 $148.73 → $148.</p><p><b>Trigger:</b> stays below PP <b>$151.06</b>. <b>Stop:</b> close &gt; <b>$152.50</b> or −50%. Risk: RSI 29 — a squeeze is possible.</p></div></div>
+</section>
+<section class="panel" id="panel-s7" role="tabpanel" aria-labelledby="ts7">
+<h2>7 · Avoid List</h2>
+<div class="tw"><table>
+<tr><th>Ticker / sector</th><th>Reason</th><th>Detail</th></tr>
+<tr><td>🔴 MU options</td><td>Event / IV crush</td><td class="w">Earnings Thu AMC; IV 66% — 0.5% size debit spread at most</td></tr>
+<tr><td>🔴 JBL options</td><td>Post-earnings gap</td><td class="w">285C OI 8, $0.05 × $2.30 market; IV will collapse after the print</td></tr>
+<tr><td>🔴 GOOGL put spread</td><td>No edge</td><td class="w">$2.50 for $5 (1 : 1)</td></tr>
+<tr><td>🔴 OKLO, ARM chains</td><td>Thin / high IV</td><td class="w">OKLO 18.5P OI 28; ARM 165C OI 108, IV 92%</td></tr>
+<tr><td>🟠 Chasing the chip gap</td><td>Faded twice</td><td class="w">Monday&#x27;s and Tuesday&#x27;s opening bounces both closed on the lows — wait for 9:45 AM</td></tr>
+<tr><td>🟠 Christmas-week expiry</td><td>Half-day</td><td class="w">Dec 24 closes 1 PM; Robinhood sells out 12:30 PM — exit by Dec 23</td></tr>
+</table></div>
+</section>
+<section class="panel" id="panel-s8" role="tabpanel" aria-labelledby="ts8">
+<h2>8 · Risk Dashboard</h2>
+<div class="tw"><table>
+<tr><th>Metric</th><th>Reading</th><th>Signal</th></tr>
+<tr><td>VIX</td><td class="w"><b>24.44</b> (25.40 close)</td><td>🟠</td></tr>
+<tr><td>Equity put/call</td><td class="w">⚠️ not verified</td><td>—</td></tr>
+<tr><td>Breadth</td><td class="w">⚠️ A/D not verified · proxy RSP +0.15% vs SPY +0.54% pre-mkt — narrow, tech-led</td><td>🟠</td></tr>
+<tr><td>Leading sectors</td><td class="w"><b>Semis SMH +3.60%</b> · Tech XLK +2.04% · Energy XLE +0.79%</td><td>🟢</td></tr>
+<tr><td>Lagging sectors</td><td class="w">Health XLV −0.72% ⚠️ stale print · Staples XLP −0.52% · Utilities XLU −0.05%</td><td>🟠</td></tr>
+<tr><td>Rates</td><td class="w">TLT −0.72% (yields higher) ⚠️ 10Y−2Y not pulled</td><td>🔴</td></tr>
+<tr><td>Crypto</td><td class="w">BTC $43,800 (−2.6%)</td><td>🔴</td></tr>
+<tr><td><b>Overall bias</b></td><td class="w"><b>RISK-ON pre-market, narrow and tech-led</b></td><td>🟠</td></tr>
+</table></div>
+</section>
+<section class="panel" id="panel-s9" role="tabpanel" aria-labelledby="ts9">
+<h2>9 · Week-Ahead Calendar</h2>
+<div class="tw"><table>
+<tr><th>Day</th><th>Time</th><th>Ticker / event</th><th>What to watch</th></tr>
+<tr><td>Wed 12/16</td><td>8:30 AM</td><td><b>November retail sales</b> ⚠️</td><td class="w">Consumer read for AMZN/XLY</td></tr>
+<tr><td>Wed 12/16</td><td>AMC</td><td>Lennar (LEN) earnings</td><td class="w">Housing read</td></tr>
+<tr><td>Thu 12/17</td><td>8:30 AM</td><td>Initial jobless claims ⚠️</td><td class="w"></td></tr>
+<tr><td>Thu 12/17</td><td>AMC</td><td><b>Micron (MU)</b>, Nike, BlackBerry earnings</td><td class="w">AI-memory read-through for NVDA/AMD/AVGO</td></tr>
+<tr><td>Thu 12/17</td><td>BMO</td><td>Accenture, Cintas, General Mills, CarMax</td><td class="w"></td></tr>
+<tr><td>Fri 12/18</td><td>—</td><td>Monthly options expiration</td><td class="w">Pin risk</td></tr>
+<tr><td>Thu 12/24</td><td>1:00 PM close</td><td>Half-day · Dec 24 weeklies expire</td><td class="w">Today&#x27;s ideas expire here</td></tr>
+<tr><td>Fri 12/25</td><td>—</td><td><b>Market closed</b> (Christmas)</td><td class="w"></td></tr>
+</table></div>
+</section>
+<section class="panel" id="panel-s10" role="tabpanel" aria-labelledby="ts10">
+<h2>10 · Risk Management Rules</h2>
+<div class="tw"><table>
+<tr><th>Rule</th><th>Spec</th></tr>
+<tr><td>Max allocation</td><td class="w">VIX 24.4 (&lt; 25) → <b>2% NAV per play</b>; AVGO + META share <b>one 2% long-tech bucket</b>; MU event 0.5%</td></tr>
+<tr><td>Profit taking</td><td class="w">Half off at <b>+50%</b>; close at 75–80% of max — out by Wed Dec 23</td></tr>
+<tr><td>Stop loss</td><td class="w"><b>−50% of debit</b> or the underlying stop on a <b>daily close</b></td></tr>
+<tr><td>Credit floor</td><td class="w">Skip credit spreads collecting <b>&lt; ¼ of width</b> at mid</td></tr>
+<tr><td>Reward : risk</td><td class="w">Skip debit spreads paying <b>&lt; 1 : 1</b> at fill (today: GOOGL) — limits given per play</td></tr>
+<tr><td>Gap rule</td><td class="w">No entries before 9:45 AM — two straight opening rallies have failed</td></tr>
+</table></div>
+</section>
+<div class="pager"><button id="prev">← Previous</button><span class="note" id="pos"></span><button id="next">Next →</button></div>
+<div class="warn"><b>⚠️ Not verified:</b> November retail sales figures (8:30 AM, after data pull), the Trump/Nvidia comments and futures levels (news reports), Tuesday&#x27;s Dow change, Fed outlook, Treasury yields/2s10s, equity put/call, A/D breadth. AMD&#x27;s +6.5% has no single confirmed catalyst. Option marks/Greeks are Dec 15 closing values.</div>
+<p class="note"><b>Sources:</b> <a href="https://robinhood.com">Robinhood MCP Link — quotes, bars, indicators, options, ratings, earnings calendar, VIX/SPX/NDX, BTC</a> · <a href="https://www.tipranks.com/news/stock-market-today-dec-16-futures-rise-as-chip-stocks-rally-ahead-of-retail-sales">TipRanks — Stock market today, Dec 16</a> · <a href="https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html">Yahoo Finance — live, Dec 16</a> · <a href="https://www.marketwatch.com/tools/screener/premarket">MarketWatch — pre-market movers</a></p>
+<div class="disc"><b>Disclaimer:</b> Educational analysis only — not investment advice. Options involve substantial risk, including total loss of premium. Verify every price, Greek and level against your own broker feed before trading.</div>
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  var ids=tabs.map(function(b){return b.dataset.tab}).filter(function(i){return i!=='all'});
+  var cur='s1';
+  function show(id,push){
+    if(ids.indexOf(id)<0&&id!=='all')id=ids[0];
+    cur=id;
+    document.body.classList.toggle('all',id==='all');
+    ids.forEach(function(i){document.getElementById('panel-'+i).classList.toggle('on',i===id)});
+    tabs.forEach(function(b){var on=b.dataset.tab===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on){var c=b.parentNode;if(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollLeft=b.offsetLeft-16}});
+    var k=ids.indexOf(id);
+    document.getElementById('prev').disabled=k<=0;
+    document.getElementById('next').disabled=k<0||k>=ids.length-1;
+    document.getElementById('pos').textContent=k<0?'':(k+1)+' / '+ids.length;
+    
+    if(push){try{history.replaceState(null,'','#'+id)}catch(e){}}
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab,true);window.scrollTo({top:0})})});
+  document.querySelector('.tabs').addEventListener('keydown',function(e){
+    var all=ids.concat(['all']),k=all.indexOf(cur);
+    if(e.key==='ArrowRight'){k=(k+1)%all.length}else if(e.key==='ArrowLeft'){k=(k-1+all.length)%all.length}else return;
+    e.preventDefault();show(all[k],true);document.getElementById(all[k]==='all'?'tall':'t'+all[k].slice(1)).focus();
+  });
+  document.getElementById('prev').onclick=function(){var k=ids.indexOf(cur);if(k>0){show(ids[k-1],true);window.scrollTo({top:0})}};
+  document.getElementById('next').onclick=function(){var k=ids.indexOf(cur);if(k<ids.length-1){show(ids[k+1],true);window.scrollTo({top:0})}};
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),false);window.scrollTo(0,0)});
+  var start=location.hash.slice(1);
+  
+  show(start||ids[0],false);
+})();
+</script>
+</body>
+</html>
