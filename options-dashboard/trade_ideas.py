@@ -84,17 +84,22 @@ def fmt(x):
 
 def target_expiry(today):
     """First Friday >= 7 days out; if that Friday is a market holiday, the
-    weekly expires on the prior trading day (e.g. Christmas -> Thu Dec 24)."""
-    d = today + dt.timedelta(days=7)
-    while d.weekday() != 4:  # Friday
-        d += dt.timedelta(days=1)
+    weekly expires on the prior trading day (e.g. Christmas -> Thu Dec 24).
+    If the step-back leaves < 7 DTE, roll to the following week."""
+    friday = today + dt.timedelta(days=7)
+    while friday.weekday() != 4:  # Friday
+        friday += dt.timedelta(days=1)
     try:
         from market_calendar import status
+    except ImportError:
+        return friday
+    while True:
+        d = friday
         while not status(d)[1]:
             d -= dt.timedelta(days=1)
-    except ImportError:
-        pass
-    return d
+        if (d - today).days >= 7:  # holiday step-back must keep >= 7 DTE
+            return d
+        friday += dt.timedelta(days=7)
 
 
 def levels_around(x):
