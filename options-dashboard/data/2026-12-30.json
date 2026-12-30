@@ -1,0 +1,992 @@
+{
+ "date": "2026-12-30",
+ "market": {
+  "vix": 15.61,
+  "bias": "NEUTRAL"
+ },
+ "tickers": [
+  {
+   "t": "NVDA",
+   "group": "core",
+   "spot": 140.885,
+   "prev_close": 140.11,
+   "chg_pct": 0.55,
+   "high": 143.1506,
+   "low": 139.33,
+   "ema9": 138.46,
+   "ema21": 141.24,
+   "ema50": 159.72,
+   "ema200": 187.28,
+   "rsi": 46.19,
+   "macd": -6.035,
+   "macd_signal": -9.408,
+   "macd_hist": 3.372,
+   "iv": 0.478,
+   "iv_target": 0.478,
+   "event": false,
+   "liquid": true,
+   "catalyst": "Rejected at $143.15 Tuesday, closed $140.11 back under the 21 EMA ($141.24); +0.6% pre-mkt",
+   "rating": "56B/14H/2S · $225.30",
+   "opt": {
+    "strike": 141,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.516,
+    "gamma": 0.0371,
+    "theta": -0.238,
+    "vega": 0.0897,
+    "iv": 0.478,
+    "mark": 4.075,
+    "oi": 1424
+   },
+   "stars": 2,
+   "pattern": "Rejected at $143.15; stuck under the 21 EMA"
+  },
+  {
+   "t": "AAPL",
+   "group": "core",
+   "spot": 342.7,
+   "prev_close": 343.4,
+   "chg_pct": -0.2,
+   "high": 345.18,
+   "low": 341.63,
+   "ema9": 341.59,
+   "ema21": 342.43,
+   "ema50": 342.27,
+   "ema200": 317.31,
+   "rsi": 50.58,
+   "macd": -1.318,
+   "macd_signal": -2.077,
+   "macd_hist": 0.759,
+   "iv": 0.1981,
+   "iv_target": 0.1981,
+   "event": false,
+   "liquid": true,
+   "catalyst": "Tight range on the 21/50 EMAs (~$342.3–342.4); −0.2% pre-mkt; IV 22%",
+   "rating": "27B/15H/7S · $326.57",
+   "opt": {
+    "strike": 342.5,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.527,
+    "gamma": 0.0367,
+    "theta": -0.251,
+    "vega": 0.2178,
+    "iv": 0.1981,
+    "mark": 5.15,
+    "oi": 468
+   },
+   "stars": 2
+  },
+  {
+   "t": "MSFT",
+   "group": "core",
+   "spot": 462.0,
+   "prev_close": 461.84,
+   "chg_pct": 0.03,
+   "high": 465.3,
+   "low": 459.31,
+   "ema9": 457.44,
+   "ema21": 462.01,
+   "ema50": 478.75,
+   "ema200": 469.61,
+   "rsi": 47.49,
+   "macd": -8.728,
+   "macd_signal": -13.546,
+   "macd_hist": 4.818,
+   "iv": 0.2714,
+   "iv_target": 0.2714,
+   "event": false,
+   "liquid": true,
+   "catalyst": "Closed just under the 21 EMA ($462.01) after rejecting $465.30; flat pre-mkt",
+   "rating": "59B/3H/0S · $635.14",
+   "opt": {
+    "strike": 462.5,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.508,
+    "gamma": 0.0199,
+    "theta": -0.454,
+    "vega": 0.2942,
+    "iv": 0.2714,
+    "mark": 8.2,
+    "oi": 1752
+   },
+   "stars": 3
+  },
+  {
+   "t": "GOOGL",
+   "group": "core",
+   "spot": 285.74,
+   "prev_close": 285.55,
+   "chg_pct": 0.07,
+   "high": 290.4,
+   "low": 284.55,
+   "ema9": 285.76,
+   "ema21": 284.39,
+   "ema50": 293.83,
+   "ema200": 314.44,
+   "rsi": 49.97,
+   "macd": -0.562,
+   "macd_signal": -2.99,
+   "macd_hist": 2.428,
+   "iv": 0.3046,
+   "iv_target": 0.3046,
+   "event": false,
+   "liquid": true,
+   "catalyst": "Failed at $290.40 Tuesday, closed $285.55 on the 9 EMA; below the 50 EMA ($293.83)",
+   "rating": "62B/10H/0S · $384.03",
+   "opt": {
+    "strike": 285,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.539,
+    "gamma": 0.0286,
+    "theta": -0.313,
+    "vega": 0.1811,
+    "iv": 0.3046,
+    "mark": 6.175,
+    "oi": 1007
+   },
+   "stars": 2,
+   "pattern": "Failed at $290.40; below PP"
+  },
+  {
+   "t": "AMZN",
+   "group": "core",
+   "spot": 274.8,
+   "prev_close": 273.99,
+   "chg_pct": 0.3,
+   "high": 274.63,
+   "low": 272.37,
+   "ema9": 268.98,
+   "ema21": 263.64,
+   "ema50": 259.76,
+   "ema200": 250.56,
+   "rsi": 63.41,
+   "macd": 4.528,
+   "macd_signal": 2.447,
+   "macd_hist": 2.081,
+   "iv": 0.2592,
+   "iv_target": 0.2592,
+   "event": false,
+   "liquid": true,
+   "catalyst": "+0.3% pre-mkt above Tuesday's high ($274.63); above all four EMAs; 275C OI 4,886",
+   "rating": "70B/4H/0S · $328.73",
+   "opt": {
+    "strike": 275,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.511,
+    "gamma": 0.0351,
+    "theta": -0.259,
+    "vega": 0.175,
+    "iv": 0.2592,
+    "mark": 4.35,
+    "oi": 4886
+   },
+   "stars": 4,
+   "pattern": "Pre-market above Tuesday's high; trend +5"
+  },
+  {
+   "t": "META",
+   "group": "core",
+   "spot": 720.35,
+   "prev_close": 722.07,
+   "chg_pct": -0.24,
+   "high": 728.45,
+   "low": 719.61,
+   "ema9": 714.82,
+   "ema21": 688.2,
+   "ema50": 666.77,
+   "ema200": 646.51,
+   "rsi": 62.97,
+   "macd": 25.261,
+   "macd_signal": 19.607,
+   "macd_hist": 5.655,
+   "iv": 0.3158,
+   "iv_target": 0.3158,
+   "event": false,
+   "liquid": true,
+   "catalyst": "Third lower close; −0.2% pre-mkt near Tuesday's low ($719.61)",
+   "rating": "68B/5H/1S · $840.14",
+   "opt": {
+    "strike": 720,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.522,
+    "gamma": 0.011,
+    "theta": -0.817,
+    "vega": 0.4582,
+    "iv": 0.3158,
+    "mark": 16.5,
+    "oi": 481
+   },
+   "stars": 2
+  },
+  {
+   "t": "TSLA",
+   "group": "core",
+   "spot": 386.685,
+   "prev_close": 384.24,
+   "chg_pct": 0.64,
+   "high": 389.6,
+   "low": 382.97,
+   "ema9": 385.17,
+   "ema21": 383.01,
+   "ema50": 380.93,
+   "ema200": 380.02,
+   "rsi": 50.77,
+   "macd": 1.372,
+   "macd_signal": -0.285,
+   "macd_hist": 1.658,
+   "iv": 0.3741,
+   "iv_target": 0.3741,
+   "event": false,
+   "liquid": true,
+   "catalyst": "+0.6% pre-mkt back above the 9 EMA; EMAs bunched $380–385; NHTSA probe ⚠️",
+   "rating": "25B/25H/5S · $415.98",
+   "opt": {
+    "strike": 387.5,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.505,
+    "gamma": 0.0173,
+    "theta": -0.516,
+    "vega": 0.2463,
+    "iv": 0.3741,
+    "mark": 8.175,
+    "oi": 511
+   },
+   "stars": 4,
+   "pattern": "Back above the 9 EMA; EMAs stacked bullish"
+  },
+  {
+   "t": "PLTR",
+   "group": "core",
+   "spot": 209.86,
+   "prev_close": 208.53,
+   "chg_pct": 0.64,
+   "high": 209.9225,
+   "low": 206.84,
+   "ema9": 202.13,
+   "ema21": 192.32,
+   "ema50": 184.3,
+   "ema200": 167.28,
+   "rsi": 68.17,
+   "macd": 9.119,
+   "macd_signal": 6.718,
+   "macd_hist": 2.401,
+   "iv": 0.3854,
+   "iv_target": 0.3854,
+   "event": false,
+   "liquid": true,
+   "catalyst": "+0.6% pre-mkt at Tuesday's high ($209.92); above every EMA; RSI 68",
+   "rating": "32B/8H/3S · $225.24",
+   "opt": {
+    "strike": 210,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.515,
+    "gamma": 0.0309,
+    "theta": -0.288,
+    "vega": 0.1336,
+    "iv": 0.3854,
+    "mark": 4.725,
+    "oi": 3334
+   },
+   "stars": 3,
+   "pattern": "Pressing Tuesday's high ($209.92)"
+  },
+  {
+   "t": "AMD",
+   "group": "core",
+   "spot": 481.96,
+   "prev_close": 476.95,
+   "chg_pct": 1.05,
+   "high": 483.75,
+   "low": 474.5,
+   "ema9": 476.99,
+   "ema21": 469.84,
+   "ema50": 483.07,
+   "ema200": 447.62,
+   "rsi": 51.1,
+   "macd": 2.512,
+   "macd_signal": -3.914,
+   "macd_hist": 6.425,
+   "iv": 0.5658,
+   "iv_target": 0.5658,
+   "event": false,
+   "liquid": false,
+   "catalyst": "+1.1% pre-mkt, testing the 50 EMA ($483.07); 480C 16.15 × 17.10",
+   "rating": "51B/8H/0S · $642.98",
+   "opt": {
+    "strike": 480,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.54,
+    "gamma": 0.0091,
+    "theta": -0.955,
+    "vega": 0.3054,
+    "iv": 0.5658,
+    "mark": 16.625,
+    "oi": 411
+   },
+   "stars": 3
+  },
+  {
+   "t": "AVGO",
+   "group": "core",
+   "spot": 403.0,
+   "prev_close": 397.98,
+   "chg_pct": 1.26,
+   "high": 405.65,
+   "low": 397.5,
+   "ema9": 388.12,
+   "ema21": 367.39,
+   "ema50": 353.23,
+   "ema200": 355.18,
+   "rsi": 64.61,
+   "macd": 19.136,
+   "macd_signal": 13.816,
+   "macd_hist": 5.321,
+   "iv": 0.3835,
+   "iv_target": 0.3835,
+   "event": false,
+   "liquid": true,
+   "catalyst": "+1.3% pre-mkt — chips bid; above all four EMAs; 400C OI 1,858",
+   "rating": "46B/3H/0S · $489.17",
+   "opt": {
+    "strike": 400,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.567,
+    "gamma": 0.0159,
+    "theta": -0.545,
+    "vega": 0.2531,
+    "iv": 0.3835,
+    "mark": 9.325,
+    "oi": 1858
+   },
+   "stars": 4,
+   "pattern": "+1.3% pre-mkt above PP; chips bid"
+  },
+  {
+   "t": "IONQ",
+   "group": "core",
+   "spot": 33.02,
+   "prev_close": 32.05,
+   "chg_pct": 3.03,
+   "high": 34.45,
+   "low": 31.53,
+   "ema9": 31.65,
+   "ema21": 30.96,
+   "ema50": 31.52,
+   "ema200": 37.91,
+   "rsi": 52.76,
+   "macd": 0.663,
+   "macd_signal": 0.646,
+   "macd_hist": 0.017,
+   "iv": 0.8131,
+   "iv_target": 0.8131,
+   "event": false,
+   "liquid": true,
+   "catalyst": "Tagged $34.45 Tuesday on 67M shares; +3.0% pre-mkt; 33C OI 3,179 · 1.27 × 1.38",
+   "rating": "14B/2H/1S · $53.19",
+   "opt": {
+    "strike": 33,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.531,
+    "gamma": 0.0928,
+    "theta": -0.093,
+    "vega": 0.021,
+    "iv": 0.8131,
+    "mark": 1.325,
+    "oi": 3179
+   },
+   "stars": 3
+  },
+  {
+   "t": "OKLO",
+   "group": "core",
+   "spot": 20.29,
+   "prev_close": 20.23,
+   "chg_pct": 0.3,
+   "high": 21.645,
+   "low": 20.07,
+   "ema9": 20.36,
+   "ema21": 20.6,
+   "ema50": 23.58,
+   "ema200": 41.14,
+   "rsi": 46.05,
+   "macd": -0.617,
+   "macd_signal": -0.98,
+   "macd_hist": 0.362,
+   "iv": 0.7909,
+   "iv_target": 0.7909,
+   "event": false,
+   "liquid": false,
+   "catalyst": "Faded from $21.65 Tuesday; under the 21 EMA; 20C OI 196",
+   "rating": "14B/9H/2S · $43.50",
+   "opt": {
+    "strike": 20,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.573,
+    "gamma": 0.153,
+    "theta": -0.055,
+    "vega": 0.0127,
+    "iv": 0.7909,
+    "mark": 1.18,
+    "oi": 196
+   },
+   "stars": 2
+  },
+  {
+   "t": "MU",
+   "group": "bear",
+   "spot": 717.95,
+   "prev_close": 712.35,
+   "chg_pct": 0.79,
+   "high": 746.87,
+   "low": 708.87,
+   "ema9": 756.52,
+   "ema21": 753.55,
+   "ema50": 783.77,
+   "ema200": 758.56,
+   "rsi": 44.78,
+   "macd": 0.638,
+   "macd_signal": 0.376,
+   "macd_hist": 0.262,
+   "iv": 0.5436,
+   "iv_target": 0.5436,
+   "event": false,
+   "liquid": false,
+   "catalyst": "−4.5% Tuesday to $712.35, below all four EMAs; +0.8% pre-mkt bounce; 720C ask size 8",
+   "rating": "52B/5H/0S · $1,339.75",
+   "opt": {
+    "strike": 720,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.509,
+    "gamma": 0.0064,
+    "theta": -1.373,
+    "vega": 0.4572,
+    "iv": 0.5436,
+    "mark": 22.4,
+    "oi": 295
+   },
+   "stars": 2,
+   "pattern": "−4.5% Tuesday below every EMA"
+  },
+  {
+   "t": "ARM",
+   "group": "bear",
+   "spot": 182.0,
+   "prev_close": 179.79,
+   "chg_pct": 1.23,
+   "high": 186.815,
+   "low": 178.965,
+   "ema9": 182.36,
+   "ema21": 179.0,
+   "ema50": 192.21,
+   "ema200": 217.01,
+   "rsi": 49.71,
+   "macd": 0.658,
+   "macd_signal": -2.702,
+   "macd_hist": 3.36,
+   "iv": 0.6055,
+   "iv_target": 0.6055,
+   "event": false,
+   "liquid": false,
+   "catalyst": "Reversed from $186.82 to $179.79 Tuesday, holding the 21 EMA; +1.2% pre-mkt; 182.5C 5.15 × 6.95, OI 80",
+   "rating": "31B/13H/2S · $259.06",
+   "opt": {
+    "strike": 182.5,
+    "type": "C",
+    "exp": "2027-01-08",
+    "delta": 0.512,
+    "gamma": 0.0227,
+    "theta": -0.386,
+    "vega": 0.1159,
+    "iv": 0.6055,
+    "mark": 6.05,
+    "oi": 80
+   },
+   "stars": 2
+  },
+  {
+   "t": "NKE",
+   "group": "bear",
+   "spot": 33.28,
+   "prev_close": 33.42,
+   "chg_pct": -0.42,
+   "high": 34.045,
+   "low": 33.42,
+   "ema9": 33.37,
+   "ema21": 34.05,
+   "ema50": 35.35,
+   "ema200": 42.24,
+   "rsi": 44.32,
+   "macd": -0.814,
+   "macd_signal": -0.879,
+   "macd_hist": 0.065,
+   "iv": 0.3026,
+   "iv_target": 0.3026,
+   "event": false,
+   "liquid": true,
+   "catalyst": "Closed at Tuesday's low ($33.42); −0.4% pre-mkt below the 9 EMA ($33.37)",
+   "rating": "13B/22H/11S · $34.87",
+   "opt": {
+    "strike": 33.5,
+    "type": "P",
+    "exp": "2027-01-08",
+    "delta": -0.536,
+    "gamma": 0.2471,
+    "theta": -0.032,
+    "vega": 0.0211,
+    "iv": 0.3026,
+    "mark": 0.69,
+    "oi": 121
+   },
+   "stars": 3
+  },
+  {
+   "t": "LEN",
+   "group": "bear",
+   "spot": 63.3,
+   "prev_close": 63.29,
+   "chg_pct": 0.02,
+   "high": 64.11,
+   "low": 62.86,
+   "ema9": 65.41,
+   "ema21": 70.42,
+   "ema50": 76.02,
+   "ema200": 87.04,
+   "rsi": 26.81,
+   "macd": -5.1,
+   "macd_signal": -4.423,
+   "macd_hist": -0.677,
+   "iv": 0.3353,
+   "iv_target": 0.3353,
+   "event": false,
+   "liquid": false,
+   "catalyst": "RSI 27 — oversold, shorts blocked; 63P 0.90 × 1.55",
+   "rating": "2B/9H/11S · $59.57",
+   "opt": {
+    "strike": 63,
+    "type": "P",
+    "exp": "2027-01-08",
+    "delta": -0.446,
+    "gamma": 0.1167,
+    "theta": -0.069,
+    "vega": 0.04,
+    "iv": 0.3353,
+    "mark": 1.225,
+    "oi": 119
+   },
+   "stars": 2,
+   "pattern": "RSI 27 — oversold block on new shorts"
+  }
+ ],
+ "subtitle": "Scheduled run · pre-market Wed Dec 30, 8:40 AM ET · market data from Robinhood MCP Link · spot = pre-market last trade · EMAs/RSI/MACD and pivots from Tuesday's close/H/L/C · option marks = Tuesday close on the **Jan 8** expiry · IV/Greeks re-derived with Black-Scholes (IV solved from Tuesday's close spot and mark, r = 4%; Greeks at pre-market spot) · news via web search · ⚠️ = unverified",
+ "macro": {
+  "rows": [
+   [
+    "S&P 500 (SPX)",
+    "**7,393.40**",
+    "−0.34%",
+    "Tuesday; high 7,418.03, low 7,376.74 · SPY **$737.08** pre-mkt (+0.11%)",
+    "caution"
+   ],
+   [
+    "Nasdaq-100 (NDX)",
+    "**27,755.77**",
+    "−0.60%",
+    "QQQ **$677.85** pre-mkt (+0.46%)",
+    "bull"
+   ],
+   [
+    "Russell 2000 (IWM)",
+    "$266.90",
+    "+0.12%",
+    "Pre-mkt",
+    "caution"
+   ],
+   [
+    "Dow (DIA)",
+    "$503.87",
+    "+0.01%",
+    "Pre-mkt",
+    "caution"
+   ],
+   [
+    "VIX",
+    "**15.61**",
+    "+0.4%",
+    "vs **15.55** Tuesday close (range 15.41–16.06)",
+    "caution"
+   ],
+   [
+    "Treasuries (TLT)",
+    "$79.04",
+    "−0.52%",
+    "Second day lower — yields up ⚠️ levels not pulled",
+    "bear"
+   ],
+   [
+    "Semis (SMH)",
+    "$448.65",
+    "+1.04%",
+    "Rebound: AVGO +1.3%, ARM +1.2%, AMD +1.1%, MU +0.8%, NVDA +0.6%",
+    "bull"
+   ],
+   [
+    "Bitcoin",
+    "$48,604",
+    "+1.5%",
+    "vs $47,880 prior (Robinhood)",
+    "bull"
+   ]
+  ],
+  "events": [
+   [
+    "Tuesday",
+    "Mild sell-off: SPX −0.34%, NDX −0.60%; Mag 7 closed lower across the board (Bitget UEX) · MU −4.5% · NVDA rejected at $143.15"
+   ],
+   [
+    "Overnight",
+    "Bloomberg: Treasuries declined; investors await the **FOMC minutes** ⚠️ release time not verified · NDTV Profit: S&P futures −0.34% during Asia hours, since recovered — SPY +0.11% pre-mkt"
+   ],
+   [
+    "Headlines",
+    "A US federal court put single-stock perpetual futures approval on hold (Bitget UEX) ⚠️ · Cybersecurity stocks rose (WEEX) ⚠️"
+   ],
+   [
+    "Calendar",
+    "**Thu Dec 31 full session — Dec 31 weeklies expire; Fri Jan 1 closed**"
+   ]
+  ],
+  "bias": "**Bias: 🟠 NEUTRAL with a bullish lean.** Tuesday was a soft down day, but futures have recovered: QQQ +0.5% and SMH +1.0% pre-market, with VIX steady at 15.6. Rates are the risk: TLT is down for a second day and the FOMC minutes are due ⚠️. Favour liquid call spreads on names above their pivots with trend +5 (AMZN, TSLA, AVGO). Wait for 9:45 AM, and don't add size before the minutes."
+ },
+ "em_notes": [
+  [
+   "Expiry",
+   "**Fri Jan 8, 2027** — 7 sessions (Jan 1 closed)"
+  ],
+  [
+   "🔴 Elevated",
+   "IONQ 81% · OKLO 79% · ARM 61% · AMD 57% · MU 54%"
+  ],
+  [
+   "🟢 Cheapest",
+   "AAPL 20% · AMZN 26% · MSFT 27% · GOOGL 31% · NKE 30%"
+  ],
+  [
+   "IV method",
+   "Tuesday was a full session; Robinhood's closing IVs are close to the re-solved values (NVDA 141C 45% vs 48%)"
+  ],
+  [
+   "Gap note",
+   "Call spreads are priced off Tuesday's close; with the pre-mkt bid, debits may open 5–15% higher — respect the limits"
+  ]
+ ],
+ "deep_dive": [
+  {
+   "title": "AMZN long — engine BULL (+5), IV 26%",
+   "sent": "bull",
+   "rows": [
+    [
+     "TA",
+     "Above every EMA (9 $268.98 → 200 $250.56); MACD above signal; RSI 63"
+    ],
+    [
+     "Levels",
+     "S1 **$272.70** · PP $273.66 · PDC **$273.99** · pre-mkt $274.80 · R1 $274.96 · R2 **$275.92** · +1w 1σ $284.83"
+    ],
+    [
+     "Options",
+     "275C OI 4,886 · 4.30 × 4.40 · 280C 2.28 × 2.36 — very tight"
+    ],
+    [
+     "Structure",
+     "**Jan 8 275/280 call spread $2.03** (4.35 − 2.32) · max $5 · **1.46 : 1** · **limit ≤ $2.50**"
+    ],
+    [
+     "Entry / target / stop",
+     "Holds above PDC $273.99 after 9:45; add > R2 $275.92 → $280 · stop: close **< S1 $272.70**"
+    ]
+   ]
+  },
+  {
+   "title": "TSLA long — engine BULL (+5), IV 37%",
+   "sent": "bull",
+   "rows": [
+    [
+     "TA",
+     "EMAs stacked 9 > 21 > 50 > 200 ($385.17 / $383.01 / $380.93 / $380.02); MACD crossed positive; RSI 51"
+    ],
+    [
+     "Levels",
+     "21 EMA **$383.01** · S1 $381.61 · PP **$385.60** · pre-mkt $386.69 · R1 **$388.24** · R2 $392.23"
+    ],
+    [
+     "Options",
+     "385C OI 1,479 · 9.25 × 9.50 · 390C 7.00 × 7.25"
+    ],
+    [
+     "Structure",
+     "**Jan 8 385/390 call spread $2.25** (9.375 − 7.125) · max $5 · **1.22 : 1** · **limit ≤ $2.50**"
+    ],
+    [
+     "Entry / target / stop",
+     "Holds above PP $385.60; add > R1 $388.24 → R2 $392.23 · stop: close **< 21 EMA $383.01** · NHTSA probe headline risk ⚠️"
+    ]
+   ]
+  },
+  {
+   "title": "AVGO long — engine BULL (+5), IV 38%",
+   "sent": "bull",
+   "rows": [
+    [
+     "TA",
+     "Above every EMA (9 $388.12); MACD above signal; RSI 65; leading the chip rebound"
+    ],
+    [
+     "Levels",
+     "PDC **$397.98** · PP **$400.38** · pre-mkt $403.00 · R1 $403.25 · R2 **$408.53**"
+    ],
+    [
+     "Options",
+     "405C 6.85 × 7.75 · 410C 5.05 × 5.85 — work the mid"
+    ],
+    [
+     "Structure",
+     "**Jan 8 405/410 call spread $1.85** (7.30 − 5.45) · max $5 · **1.70 : 1** · **limit ≤ $2.50**"
+    ],
+    [
+     "Entry / target / stop",
+     "Holds above PP $400.38; add > R2 $408.53 → $410 · stop: close **< PDC $397.98**"
+    ]
+   ]
+  },
+  {
+   "title": "Alternates — PLTR long / NKE short",
+   "sent": "caution",
+   "rows": [
+    [
+     "PLTR",
+     "**Jan 8 210/215 call spread $1.96** (4.725 − 2.765) · **1.55 : 1** · holds > PDC $208.53, add > R2 $211.51 · stop close < S1 $206.94 — **only if you don't already hold yesterday's 207.5/212.5**"
+    ],
+    [
+     "NKE",
+     "**Jan 8 33/32 put spread $0.29** (0.46 − 0.175) · **2.5 : 1** · stays < 9 EMA $33.37, add < S1 $33.21 · stop close > PP $33.63 · 33P OI thin, quotes tight"
+    ]
+   ]
+  }
+ ],
+ "deep_dive_note": "**Rejected or passed over:** **IONQ 29/28 bull put** — $0.10 credit on $1 (10% < 25% floor). **MSFT 460/455 put** ($1.90, 1.63 : 1) — overlaps the open Dec 28 MSFT put spread. **AMD / ARM / MU / OKLO** — thin or wide chains (ARM 182.5C 5.15 × 6.95, OI 80). **LEN** — RSI 27. **NVDA / META / AAPL / GOOGL** — engine NEUTRAL. **Open ideas:** yesterday's **GOOGL 290/295C stopped** (closed $285.55 < $287.80). **PLTR 207.5/212.5C** live — closed $208.53 above its $204.03 stop. **IONQ 28/27 bull put** live — closed $32.05 above $30.86. **MSFT 465/460P** live — closed $461.84 < $466.63 stop. **Dec 31 AMZN/PLTR calls** expire tomorrow — AMZN $273.99 vs $273.24 stop, PLTR $208.53 vs $204.60 stop.",
+ "top_plays": [
+  {
+   "sent": "bull",
+   "title": "LONG AMZN · Jan 8 $275/$280 call spread · $2.03 debit",
+   "paras": [
+    "Trend +5 and pre-market above Tuesday's high; the tightest chain on the board.",
+    "**Math:** max $5 vs $2.03 → **1.46 : 1**; **limit ≤ $2.50**. Target R2 $275.92 → $280.",
+    "**Trigger:** holds above PDC **$273.99** after 9:45; add > R2 $275.92. **Stop:** close < S1 **$272.70** or −50% of debit. Counts with the Dec 31 AMZN call in **one 2% AMZN bucket**."
+   ]
+  },
+  {
+   "sent": "bull",
+   "title": "LONG TSLA · Jan 8 $385/$390 call spread · $2.25 debit",
+   "paras": [
+    "EMAs stacked bullish and MACD positive; reclaiming the 9 EMA pre-market.",
+    "**Math:** max $5 vs $2.25 → **1.22 : 1**; **limit ≤ $2.50**. Target R1 $388.24 → R2 $392.23.",
+    "**Trigger:** holds above PP **$385.60**; add > R1 $388.24. **Stop:** close < 21 EMA **$383.01** or −50%."
+   ]
+  },
+  {
+   "sent": "bull",
+   "title": "LONG AVGO · Jan 8 $405/$410 call spread · $1.85 debit",
+   "paras": [
+    "Leading the chip rebound (SMH +1.0% pre-mkt), above every EMA.",
+    "**Math:** max $5 vs $1.85 → **1.70 : 1**; **limit ≤ $2.50**. Target R2 $408.53 → $410.",
+    "**Trigger:** holds above PP **$400.38**; add > R2 $408.53. **Stop:** close < PDC **$397.98** or −50%. Quotes are wide — work a limit at mid."
+   ]
+  }
+ ],
+ "avoid": [
+  [
+   "🔴 IONQ put credit",
+   "Below floor",
+   "29/28P pays $0.10 on $1 (10%)"
+  ],
+  [
+   "🔴 New MSFT puts",
+   "Duplicates open risk",
+   "Dec 28 465/460P still live"
+  ],
+  [
+   "🔴 New LEN shorts",
+   "Oversold",
+   "RSI 27; 63P 0.90 × 1.55"
+  ],
+  [
+   "🔴 MU / ARM / OKLO / AMD options",
+   "Thin, wide",
+   "ARM 182.5C OI 80 · MU 720C ask size 8 · OKLO 20C OI 196"
+  ],
+  [
+   "🟠 Chasing before the FOMC minutes",
+   "Rates risk",
+   "TLT −0.5% pre-mkt ⚠️ minutes timing unverified"
+  ],
+  [
+   "🟠 Dec 31 weeklies",
+   "1 session left",
+   "No new Dec 31 positions; close or let AMZN/PLTR expire by plan"
+  ]
+ ],
+ "risk": [
+  [
+   "VIX",
+   "**15.61** (+0.4% vs 15.55)",
+   "🟠"
+  ],
+  [
+   "Equity put/call",
+   "⚠️ not verified",
+   "—"
+  ],
+  [
+   "Breadth",
+   "⚠️ A/D not verified · QQQ +0.46% vs RSP +0.08% pre-mkt — tech-led bounce",
+   "🟠"
+  ],
+  [
+   "Leading sectors",
+   "**Semis SMH +1.04%** · Tech XLK +0.72% · XLY +0.26% ⚠️ stale",
+   "🟢"
+  ],
+  [
+   "Lagging sectors",
+   "Energy XLE −0.72% · XLC −0.27% ⚠️ stale · XLP −0.18% ⚠️ stale",
+   "🟠"
+  ],
+  [
+   "Rates",
+   "TLT −0.52% — yields rising ⚠️ 10Y−2Y not pulled",
+   "🔴"
+  ],
+  [
+   "Crypto",
+   "BTC $48,604 (+1.5%)",
+   "🟢"
+  ],
+  [
+   "**Overall bias**",
+   "**NEUTRAL, bullish lean — chips rebounding, rates the risk**",
+   "🟠"
+  ]
+ ],
+ "calendar": [
+  [
+   "Wed 12/30",
+   "9:30 AM",
+   "Regular session",
+   "Chip rebound follow-through"
+  ],
+  [
+   "Wed 12/30",
+   "⚠️ time",
+   "FOMC minutes ⚠️ date/time not verified (Bloomberg: \"investors await\")",
+   "Rates"
+  ],
+  [
+   "Thu 12/31",
+   "4:00 PM",
+   "**Full session** (New Year's Eve) · Dec 31 weeklies expire",
+   "AMZN / PLTR Dec 31 calls"
+  ],
+  [
+   "Fri 1/1",
+   "—",
+   "**Market closed** (New Year's Day)",
+   ""
+  ],
+  [
+   "Tue 1/5",
+   "AM/PM",
+   "RPM (AM) · EPAC, PENG (PM)",
+   "Robinhood calendar (Dec 28 pull)"
+  ],
+  [
+   "Wed 1/6",
+   "AM/PM",
+   "CAG, CALM, MSM, UNF (AM) · STZ, JEF, AIR, AZZ, PSMT, WS (PM)",
+   "Robinhood calendar (Dec 28 pull)"
+  ],
+  [
+   "Thu 1/7",
+   "AM/PM",
+   "AYI, CMC, LW, SNX, SMPL (AM) · APLD, GBX (PM)",
+   "Robinhood calendar (Dec 28 pull)"
+  ],
+  [
+   "Fri 1/8",
+   "4:00 PM",
+   "Jan 8 weeklies expire",
+   "Today's ideas expire here"
+  ]
+ ],
+ "rules": [
+  [
+   "Max allocation",
+   "VIX 15.6 (< 25) → **2% NAV per play**; AMZN Jan 8 + Dec 31 share **one AMZN bucket**; PLTR alternate only if no PLTR on"
+  ],
+  [
+   "Profit taking",
+   "Half off at **+50%**; close at 75–80% of max — out by Thu Jan 7"
+  ],
+  [
+   "Stop loss",
+   "**−50% of debit** or the underlying stop on a **daily close**"
+  ],
+  [
+   "Credit floor",
+   "Skip credit spreads collecting **< ¼ of width** at mid (today: IONQ 29/28P at 10%)"
+  ],
+  [
+   "Reward : risk",
+   "Skip debit spreads paying **< 1 : 1** at fill; every limit above keeps ≥ 1 : 1"
+  ],
+  [
+   "Headline rule",
+   "No entries before 9:45 AM; hold new size until after the FOMC minutes if they land today"
+  ]
+ ],
+ "unverified": "FOMC-minutes date/time; single-stock perpetual-futures court ruling; cybersecurity move; Tesla NHTSA probe; overnight futures levels (third-party reports); Treasury yields/2s10s; equity put/call; A/D breadth. Stale pre-market prints in XLF, XLV, XLY, XLP, XLI, XLU, XLC. Option marks are Tuesday closing values; IV/Greeks are Black-Scholes estimates from those marks (r = 4%), not live quotes. Analyst ratings and the earnings calendar are from the Dec 28 Robinhood pull.",
+ "sources": [
+  [
+   "Robinhood MCP Link — quotes, bars, indicators, options, VIX/SPX/NDX, BTC (ratings and earnings calendar from Dec 28)",
+   "https://robinhood.com"
+  ],
+  [
+   "Bloomberg — Asian equities poised to drop, Treasuries decline (Dec 29)",
+   "https://www.bloomberg.com/news/articles/2026-12-29/stock-market-today-dow-s-p-live-updates"
+  ],
+  [
+   "NDTV Profit — Stock market today: Dec 30 setup",
+   "https://www.ndtvprofit.com/markets/stock-market-today-all-you-need-to-know-going-into-trade-on-dec-30-12527934"
+  ],
+  [
+   "Bitget UEX Daily (TechFlow) — Mag 7 close down; court halts perpetual contracts",
+   "https://www.techflowpost.com/en-US/article/36483/bitget-uex-daily-20261230"
+  ],
+  [
+   "WEEX TradFi brief — BTC back to $48k, cybersecurity stocks rise",
+   "https://www.weex.com/news/detail/btc-falls-back-to-48000-cybersecurity-stocks-rise-weex-tradfi-daily-market-brief-december-30-2026-f5shhlim7ohoj48l53zrwkzr"
+  ]
+ ]
+}
